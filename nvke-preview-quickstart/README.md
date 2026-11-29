@@ -21,10 +21,10 @@ scripts/
   02-e1-quickstart.sh   # E1: docs/get-started/quickstart-local.md step by step, timed per stage;
                         #     stops at the first failure and never auto-fixes
   03-e2-day2.sh         # E2: validation 400s, PATCH 409, PDB drain timing, auto mode, scaling
-predictions.md          # pre-registered predictions, frozen before any run
-runs/                   # raw per-run logs: stages.tsv, timeline.tsv, fixes.tsv, tilt.log.gz
   04-teardown-quickstart.sh  # documented clean-up after E2
   05-e3-nvkr-build.sh   # E3: NVKR quickstart build twice (second with caches cleared), compare digests
+predictions.md          # pre-registered predictions, frozen before any run
+runs/                   # raw per-run logs: stages.tsv, timeline.tsv, fixes.tsv, tilt.log.gz
 RESULTS.md              # full results (after E2/E3)
 ```
 
