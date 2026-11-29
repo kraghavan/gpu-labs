@@ -1,0 +1,3 @@
+make: Entering directory '/home/nvke/work/nvke/controller'
+ensure-vtpm-proxy: /dev/vtpmx already present
+make: Leaving directory '/home/nvke/work/nvke/controller'

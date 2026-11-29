@@ -1,0 +1,17 @@
+Cluster "my-cluster" deletion started (id: f471ca92-463b-44a4-af44-05cc49562a81)
+Deletion is async — run 'nvkectl get clusters' to check status.
+Trace ID: 072fa5bdb91df67741a97727398cd0a1
+make: Entering directory '/home/nvke/work/nvke/controller'
+✅ Bundle mirror removed
+Deleting Kind management cluster 'controller-capi'...
+Deleting cluster "controller-capi" ...
+Deleted nodes: ["controller-capi-control-plane"]
+✅ Kind management cluster deleted
+make: Leaving directory '/home/nvke/work/nvke/controller'
+make: Entering directory '/home/nvke/work/nvke/controller'
+[bgp-containers:down] Stopping bgp-containers (SIGTERM, 10s grace)...
+[bgp-containers:down] Removed bgp-containers.
+make: Leaving directory '/home/nvke/work/nvke/controller'
+registry-mirror
+registry-k8s-mirror
+kind
