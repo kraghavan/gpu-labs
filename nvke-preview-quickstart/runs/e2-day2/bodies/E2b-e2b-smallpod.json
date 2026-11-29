@@ -1,0 +1,1 @@
+{"message":"network.podCIDR \"10.200.0.0/23\" provides 2 /24 node blocks, but 5 are required for 4 desired nodes plus 1 surge/headroom; choose a larger pod CIDR"}

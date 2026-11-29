@@ -1,0 +1,8 @@
+1795995773	23:42:53	E2d	start
+1795995774	23:42:54	E2d	recycleBudget=1 -> http 200
+1795995774	23:42:54	E2d	kubernetesVersion=1.36.3 -> http 200
+1795995784	23:43:04	E2d	markedForRecycling=True (+10s)
+1795995784	23:43:04	E2d	node condition NeedsRecycle=True (+10s)
+58bd538e-6b13-44a9-9871-685424abf2f4	my-cluster-w-3619	True	True	True
+E2d	P1.5	marked, never drained/deleted within 15 min	marked=+10s cond=yes before=[my-cluster-w-3619 ] after=[my-cluster-w-3619 ] cordoned=[]	PASS
+1795996674	23:57:54	E2d	end

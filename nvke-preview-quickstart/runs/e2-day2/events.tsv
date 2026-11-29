@@ -1,0 +1,26 @@
+epoch	utc	test	event
+1795995162	23:32:42	E2g	start
+1795995162	23:32:42	E2g	end
+1795995162	23:32:42	E2b	start
+1795995167	23:32:47	E2b	end
+1795995168	23:32:48	E2e	removed tier label from my-cluster-w-3619
+1795995168	23:32:48	E2f	scale worker pool to 2
+1795995223	23:33:43	E2f	2 workers Ready
+1795995223	23:33:43	E2f	scale worker pool down to 1
+1795995523	23:38:43	E2f	workers after 5 min at desired=1: 2
+1795995523	23:38:43	E2c	start
+1795995530	23:38:50	E2c	DELETE node my-cluster-w-3515 -> http 202
+1795995534	23:38:54	E2c	node cordoned (+4s)
+1795995633	23:40:33	E2c	pod pdb-test-845f75b77b-rtzdq gone (+103s)
+1795995753	23:42:33	E2c	workers 120s after delete: 1
+1795995753	23:42:33	E2c	end
+1795995773	23:42:53	E2e	check label on my-cluster-w-3619: ''
+1795995773	23:42:53	E2d	start
+1795995774	23:42:54	E2d	recycleBudget=1 -> http 200
+1795995774	23:42:54	E2d	kubernetesVersion=1.36.3 -> http 200
+1795995784	23:43:04	E2d	markedForRecycling=True (+10s)
+1795995784	23:43:04	E2d	node condition NeedsRecycle=True (+10s)
+1795996674	23:57:54	E2d	end
+1795996674	23:57:54	E2a	start
+1795996674	23:57:54	E2a	first PATCH http=200, second PATCH http=409
+1795996674	23:57:54	E2a	end

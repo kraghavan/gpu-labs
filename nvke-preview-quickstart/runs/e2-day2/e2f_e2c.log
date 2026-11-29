@@ -1,0 +1,38 @@
+1795995168	23:32:48	E2f	scale worker pool to 2
+Node pool "worker" patched (id: 67ca16c3-3879-4769-a463-a416cb9b7df5)
+Update is async — run 'nvkectl get nodepools --cluster my-cluster' to check status.
+Trace ID: 30da1b01c89e9f983b28c7350121fe61
+1795995223	23:33:43	E2f	2 workers Ready
+NAME                     STATUS   ROLES           AGE     VERSION
+my-cluster-cp-85439c86   Ready    control-plane   2m47s   v1.36.4
+my-cluster-w-3515        Ready    <none>          15s     v1.36.4
+my-cluster-w-3619        Ready    <none>          87s     v1.36.4
+1795995223	23:33:43	E2f	scale worker pool down to 1
+Node pool "worker" patched (id: 67ca16c3-3879-4769-a463-a416cb9b7df5)
+Update is async — run 'nvkectl get nodepools --cluster my-cluster' to check status.
+Trace ID: 8d498a9f6f238c66d84689a840c451d3
+1795995523	23:38:43	E2f	workers after 5 min at desired=1: 2
+NAME                     STATUS   ROLES           AGE     VERSION
+my-cluster-cp-85439c86   Ready    control-plane   7m47s   v1.36.4
+my-cluster-w-3515        Ready    <none>          5m15s   v1.36.4
+my-cluster-w-3619        Ready    <none>          6m27s   v1.36.4
+E2f	P1.5c	no Ready worker removed after lowering count	workers=2 after 300s	PASS
+1795995523	23:38:43	E2c	start
+drain target: my-cluster-w-3515 (3b6042bc-2ff0-42eb-a79d-d4ec0c2ba3c1)
+deployment.apps/pdb-test created
+deployment.apps/pdb-test patched
+poddisruptionbudget.policy/pdb-test created
+Waiting for deployment "pdb-test" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "pdb-test" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "pdb-test" rollout to finish: 1 old replicas are pending termination...
+deployment "pdb-test" successfully rolled out
+NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+pdb-test-845f75b77b-rtzdq   1/1     Running   0          7s    192.168.2.5   my-cluster-w-3515   <none>           <none>
+1795995530	23:38:50	E2c	DELETE node my-cluster-w-3515 -> http 202
+1795995534	23:38:54	E2c	node cordoned (+4s)
+1795995633	23:40:33	E2c	pod pdb-test-845f75b77b-rtzdq gone (+103s)
+E2c	P1.4	PDB pod force-deleted ~100s after evictions start (+/-15s)	http=202 cordon=+4s gone=+103s cordon->gone=99s	PASS
+1795995753	23:42:33	E2c	workers 120s after delete: 1
+poddisruptionbudget.policy "pdb-test" deleted from default namespace
+deployment.apps "pdb-test" deleted from default namespace
+1795995753	23:42:33	E2c	end

@@ -1,0 +1,5 @@
+worker with tier=compute: my-cluster-w-3619
+node/my-cluster-w-3619 unlabeled
+1795995168	23:32:48	E2e	removed tier label from my-cluster-w-3619
+1795995773	23:42:53	E2e	check label on my-cluster-w-3619: ''
+E2e	P1.5b	label not re-applied after >=10 min	tier=''	PASS

@@ -89,7 +89,44 @@ prerequisites just don't mention host firewalls.
 
 ## E2 — day-2 behaviours
 
-_Pending._
+[`03-e2-day2.sh`](./scripts/03-e2-day2.sh) against run 3's cluster
+(1 control-plane node, `worker` pool with 1 node), 23:32–23:58 UTC.
+Status codes come from raw `curl` calls to the API; the matching
+`nvkectl` command was also run. Raw data: `runs/e2-day2/` (`results.tsv`,
+`events.tsv`, response bodies in `bodies/`, specs in `specs/`).
+
+| ID | Test | Result | What happened |
+|---|---|---|---|
+| P1.5d | `nvkectl patch nodepool` accepts only `desiredNodeCount` | **Pass** | `maxSurge`, `recycleBudget`, `kubernetesVersion` all rejected with `validating patch: json: unknown field …`; `desiredNodeCount` accepted. The rejection happens in the CLI before any request is sent. |
+| P1.3b | Invalid specs return 400 and create nothing | **Pass** (5/5) | See messages below. Cluster count was 1 before and after. |
+| P1.3c | Unknown release name accepted, fails later | **Not testable** | The mock-NICo spec passes machine templates through `infra` and has no `release` field. |
+| P1.5c | Lowering `desiredNodeCount` removes no running node | **Pass** | Scaled 1→2 (second worker `Ready` in 55 s), then back to 1: still 2 workers 300 s later. |
+| P1.4 | PDB-protected pod force-deleted ~100 s after evictions start (±15 s) | **Pass** | `DELETE /api/nodes/<id>` → 202; node cordoned at +4 s; pod (PDB `minAvailable: 1`, 1 replica) gone at +103 s: **99 s from cordon to delete**. With the pool back at its desired count, no replacement was created (still 1 worker 120 s later). |
+| P1.5b | Hand-removed node label not re-applied | **Pass** | Removed `tier=compute` from the original worker at 23:32:48; still absent at 23:42:53. |
+| P1.5 | Auto mode marks but never drains or deletes | **Pass** | `recycleBudget: 1` + pool `kubernetesVersion: 1.36.3` (both 200). `markedForRecycling=True` and node condition `nvke.nvidia.com/NeedsRecycle=True` within 10 s; same node, not cordoned, not deleted after 15 min. |
+| P1.3 | Second PATCH during an operation returns 409 naming it | **Pass** | `enableEtcdEncryption: true` → 200, status `Updating`; immediate `enableCPNodeRecycling: true` → **409** `cluster update rejected: etcd_encryption in progress since 2026-11-29T23:57:54Z (enabling etcd encryption)`. |
+
+Validation messages (P1.3b), verbatim:
+
+| Spec | HTTP | Message |
+|---|---|---|
+| duplicate name | 400 | `A cluster already exists with the name "my-cluster"` |
+| `controlPlaneConfig.maxSurge: 2` | 400 | `maxSurge should be max 1 for cluster-level control plane config` |
+| `podCIDR` containing the VIP | 400 | `controlPlaneVIP "172.31.2.1" overlaps network.podCIDR "172.31.0.0/16"` |
+| `serviceCIDR` containing the VIP | 400 | `controlPlaneVIP "172.31.2.1" overlaps network.serviceCIDR "172.31.0.0/16"` |
+| `/23` pod CIDR, 3 workers | 400 | `network.podCIDR "10.200.0.0/23" provides 2 /24 node blocks, but 5 are required for 4 desired nodes plus 1 surge/headroom; choose a larger pod CIDR` |
+
+### Observations
+
+- **The pod-CIDR check reserves one node block of headroom even with
+  `maxSurge: 0`.** The API docs say "a /24 per desired node plus surge";
+  the error message says "plus 1 surge/headroom" for a spec with no surge.
+- **The 100 s timer matched within a second.** The script starts the clock
+  at cordon (`spec.unschedulable`), which comes just before evictions
+  begin, so the true eviction-to-delete time is a little under 99 s.
+- Every invalid spec was a renamed copy of the working example, so no
+  error could come from a name clash. Each message names the field under
+  test.
 
 ## E3 — NVKR local build
 
