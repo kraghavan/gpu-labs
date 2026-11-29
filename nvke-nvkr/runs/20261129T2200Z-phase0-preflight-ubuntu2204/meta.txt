@@ -1,0 +1,1 @@
+host: Vultr vx1-g-8c-32g, Seattle, 256GB block boot; image Ubuntu 22.04.5 (not 24.04, reinstalling)

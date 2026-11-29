@@ -1,0 +1,19 @@
+INFO  profile: post1 (min 6 CPU / 11+ GiB)
+INFO  date: 2026-11-29T22:27:06Z
+INFO  os: Ubuntu 24.04.5 LTS
+INFO  kernel: 6.8.0-151-generic
+PASS  Ubuntu 24.04
+PASS  CPU 8 (>=6)
+PASS  RAM 31G (>=11)
+PASS  disk 240G (>=100)
+PASS  disk use 6% (<70)
+PASS  passwordless sudo
+PASS  tpm_vtpm_proxy + /dev/vtpmx
+INFO  docker not installed yet (bootstrap will install)
+FAIL  inotify instances 128 (<1024; sysctl -w fs.inotify.max_user_instances=1024)
+PASS  required ports free
+
+PREFLIGHT: FAILED
+
+dpkg audit:
+(end)
