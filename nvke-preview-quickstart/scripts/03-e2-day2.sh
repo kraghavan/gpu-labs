@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# E2: day-2 behaviours against the cluster left running by `e1-run.sh <id> --keep`.
-# Run as user `nvke` ON the VM:  e2-run.sh
+# E2: day-2 behaviours against the cluster left running by `02-e1-quickstart.sh <id> --keep`.
+# Run as user `nvke` ON the VM:  03-e2-day2.sh
 # Writes ~/runs/e2/{results.tsv,events.tsv,<test>.log,bodies/}.
 # Order matters: non-destructive first; E2e (label) must finish before any node is replaced;
 # E2a (etcd encryption rollout, irreversible) runs last.

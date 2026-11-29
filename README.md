@@ -23,3 +23,8 @@ open an issue or a PR.
   actions, deliberately scoped to skip real P/D disaggregation — the
   operator never inspects KV-transfer correctness, only metrics and
   replica counts.
+- [`nvke-preview-quickstart/`](./nvke-preview-quickstart) —
+  NVIDIA Kubernetes Engine (NVKE) public preview, run through its
+  mock-NICo quickstart on a Vultr CPU VM: timed cold/warm bring-up,
+  day-2 API behaviours against pre-registered predictions. No GPUs and
+  no real NICo hardware by design — the mock's nodes are containers.

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # E1: NVKE quickstart-local, end to end, following docs/get-started/quickstart-local.md literally.
-# Run as user `nvke` ON the VM:  e1-run.sh <run-id> [--keep]
+# Run as user `nvke` ON the VM:  02-e1-quickstart.sh <run-id> [--keep]
 #   --keep  leave the workload cluster and management plane running (for E2); skip clean-up.
 # Writes ~/runs/<run-id>/{stages.tsv,timeline.tsv,meta.txt,*.log}.
 # Stops at the first failing stage. It never applies fixes; fixes are made by hand and logged in the post.
 set -uo pipefail
 
-RUN_ID=${1:?usage: e1-run.sh <run-id> [--keep]}
+RUN_ID=${1:?usage: 02-e1-quickstart.sh <run-id> [--keep]}
 KEEP=${2:-}
 SHA=9b78436703480fc0de09705a0bcb99e8cc4040ce
 REPO=https://github.com/dsx-ai-factory/nvke.git
