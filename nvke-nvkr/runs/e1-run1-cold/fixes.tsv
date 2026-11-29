@@ -1,0 +1,1 @@
+1795993443	fix-1	ufw allow in from 172.16.0.0/12 (Vultr image ufw default-deny blocked kind pods -> host mock-NICo :18080; capnico-credentials probe timed out)
