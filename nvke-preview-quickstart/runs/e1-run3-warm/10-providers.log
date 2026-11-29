@@ -1,0 +1,3 @@
+nico          CONFIGURED      1/1        NO-IDENTITY   -            no NicoIdentity in capnico-system names Secret nico-credentials; create one to observe credential health
+tem names Secret nico-credentials; create one to observe credential health
+launchlayer   NOT-INSTALLED   -          -             -            no established CRD launchlayerclusters.infrastructure.cluster.x-k8s.io

@@ -1,0 +1,69 @@
+uiresource.tilt.dev/capnico-provider condition met
+uiresource.tilt.dev/port-forward-spire-oidc-kind-gw condition met
+uiresource.tilt.dev/spire-crds condition met
+uiresource.tilt.dev/nico-sim condition met
+uiresource.tilt.dev/capnico-credentials condition met
+uiresource.tilt.dev/nvke-controller-compile condition met
+uiresource.tilt.dev/machine-engine-releases condition met
+uiresource.tilt.dev/spire-oidc-provider-nodeport condition met
+uiresource.tilt.dev/spiffe-hardened-repo condition met
+uiresource.tilt.dev/nico-kind-node-image condition met
+uiresource.tilt.dev/spire-nvke-services-spiffe-id condition met
+uiresource.tilt.dev/postgres condition met
+uiresource.tilt.dev/temporal condition met
+uiresource.tilt.dev/port-forward-spire-server-kind-gw condition met
+uiresource.tilt.dev/nvke-auth-dev condition met
+uiresource.tilt.dev/(Tiltfile) condition met
+uiresource.tilt.dev/port-forward-temporal-frontend condition met
+uiresource.tilt.dev/oidc-ca-bootstrap condition met
+uiresource.tilt.dev/port-forward-temporal-ui condition met
+uiresource.tilt.dev/temporal-chart condition met
+uiresource.tilt.dev/check-management-cluster condition met
+uiresource.tilt.dev/nvke-controller condition met
+uiresource.tilt.dev/oidc-upstream-ca-ready condition met
+uiresource.tilt.dev/nvke-system-namespace condition met
+uiresource.tilt.dev/oidc-upstream-ca-issuer condition met
+uiresource.tilt.dev/cert-manager condition met
+uiresource.tilt.dev/spire-server-nodeport condition met
+uiresource.tilt.dev/machine-engine-crds condition met
+uiresource.tilt.dev/nke-spire-client condition met
+uiresource.tilt.dev/spire-server condition met
+uiresource.tilt.dev/port-forward-spire-server condition met
+uiresource.tilt.dev/bgp-containers condition met
+uiresource.tilt.dev/spire-tpm-pubhashes condition met
+uiresource.tilt.dev/spire-chart-upstream condition met
+NAME                                CREATED AT
+spire-nvke-services-spiffe-id       2026-11-29T23:25:27Z
+postgres                            2026-11-29T23:25:27Z
+temporal                            2026-11-29T23:25:27Z
+port-forward-spire-server-kind-gw   2026-11-29T23:25:27Z
+nvke-auth-dev                       2026-11-29T23:25:27Z
+(Tiltfile)                          2026-11-29T23:25:27Z
+port-forward-temporal-frontend      2026-11-29T23:25:27Z
+oidc-ca-bootstrap                   2026-11-29T23:25:27Z
+port-forward-temporal-ui            2026-11-29T23:25:27Z
+temporal-chart                      2026-11-29T23:25:27Z
+check-management-cluster            2026-11-29T23:25:27Z
+nvke-controller                     2026-11-29T23:25:27Z
+oidc-upstream-ca-ready              2026-11-29T23:25:27Z
+nvke-system-namespace               2026-11-29T23:25:27Z
+oidc-upstream-ca-issuer             2026-11-29T23:25:27Z
+cert-manager                        2026-11-29T23:25:27Z
+spire-server-nodeport               2026-11-29T23:25:27Z
+machine-engine-crds                 2026-11-29T23:25:27Z
+nke-spire-client                    2026-11-29T23:25:27Z
+spire-server                        2026-11-29T23:25:27Z
+port-forward-spire-server           2026-11-29T23:25:27Z
+bgp-containers                      2026-11-29T23:25:27Z
+spire-tpm-pubhashes                 2026-11-29T23:25:27Z
+spire-chart-upstream                2026-11-29T23:25:27Z
+capnico-provider                    2026-11-29T23:25:27Z
+port-forward-spire-oidc-kind-gw     2026-11-29T23:25:27Z
+spire-crds                          2026-11-29T23:25:27Z
+nico-sim                            2026-11-29T23:25:27Z
+capnico-credentials                 2026-11-29T23:25:27Z
+nvke-controller-compile             2026-11-29T23:25:27Z
+machine-engine-releases             2026-11-29T23:25:27Z
+spire-oidc-provider-nodeport        2026-11-29T23:25:27Z
+spiffe-hardened-repo                2026-11-29T23:25:27Z
+nico-kind-node-image                2026-11-29T23:25:27Z

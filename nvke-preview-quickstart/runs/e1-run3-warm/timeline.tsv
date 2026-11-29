@@ -1,0 +1,9 @@
+epoch	event	detail
+1795994585	run_start	e1-run3-warm
+1795994726	tilt_start	
+1795994906	create_request	
+1795995127	provisioned	
+1795995127	nodes_visible	1
+1795995153	all_nodes_ready	2
+1795995153	run_ready	
+1795995153	kept	

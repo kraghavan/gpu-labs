@@ -1,0 +1,435 @@
+make: Entering directory '/home/nvke/work/nvke/controller'
+Ensuring Kind management cluster 'controller-capi' exists...
+No kind clusters found.
+Creating cluster "controller-capi" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-controller-capi"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-controller-capi
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+clusterctl not found in /home/nvke/work/nvke/controller/.local/bin or on PATH
+Downloading clusterctl v1.13.6 to /home/nvke/work/nvke/controller/.local/bin...
+✅ clusterctl v1.13.6 installed to /home/nvke/work/nvke/controller/.local/bin/clusterctl
+make[1]: Entering directory '/home/nvke/work/nvke/os-image/packages/cni-ovn'
+go-containerregistry_Linux_x86_64.tar.gz: OK
+level=INFO msg="found symbolic link in path. Contents of linked file included and used" path=/tmp/tmp.SAq58m1pg2/dist/2.4.2/charts/ovn-kubernetes/values-single-node-zone.yaml resolved=/tmp/tmp.SAq58m1pg2/dist/2.4.2/charts/ovn-kubernetes/values.yaml
+#0 building with "nvke-oci-archive" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile.ubuntu.nv
+#1 transferring dockerfile: 2.70kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#2 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+#3 resolve docker.io/docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e 0.1s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+#4 DONE 0.1s
+
+#5 [internal] load metadata for docker.io/library/golang:1.26.9@sha256:37cfcca63222ec499bec5e8ad7aad52dbf7529db36d5812b8eae2f0621aa92d6
+#5 DONE 0.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [ovnk8s  1/11] FROM docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
+#8 resolve docker.io/library/ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55 0.1s done
+#8 DONE 0.1s
+
+#9 [builder 1/3] FROM docker.io/library/golang:1.26.9@sha256:37cfcca63222ec499bec5e8ad7aad52dbf7529db36d5812b8eae2f0621aa92d6
+#9 resolve docker.io/library/golang:1.26.9@sha256:37cfcca63222ec499bec5e8ad7aad52dbf7529db36d5812b8eae2f0621aa92d6 0.2s done
+#9 DONE 0.2s
+
+#7 [internal] load build context
+#7 transferring context: 1.27MB 0.2s done
+#7 DONE 0.3s
+
+#10 [ovnk8s  5/11] RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y --no-install-recommends gpg netcat-traditional net-tools nftables iptables iproute2 iputils-arping ncat dnsutils socat && sh /tmp/install-kubectl.sh && rm /tmp/install-kubectl.sh && apt-get autoremove -y && rm -rf /var/lib/apt/lists/* && rm -rf /tmp/* /var/tmp/* && mkdir -p /usr/libexec/cni/ && mkdir -p /var/run/openvswitch/ && mkdir -p /etc/openvswitch/
+#10 CACHED
+
+#11 [ovnk8s  6/11] COPY --chmod=755  --from=builder /ovn-kubernetes/dist/images/ovnkube /ovn-kubernetes/dist/images/ovnkube-identity /ovn-kubernetes/dist/images/ovn-kube-util /usr/bin/
+#11 CACHED
+
+#12 [ovnk8s  4/11] COPY dist/images/install-kubectl.sh /tmp/install-kubectl.sh
+#12 CACHED
+
+#13 [ovnk8s  3/11] RUN --mount=type=secret,id=artifactory_cert     sh /tmp/install-ovn-ovs.sh && rm /tmp/install-ovn-ovs.sh
+#13 CACHED
+
+#14 [builder 2/3] COPY . /ovn-kubernetes
+#14 CACHED
+
+#15 [ovnk8s  9/11] COPY --chmod=755  --from=builder /ovn-kubernetes/dist/images/ovn-k8s-cni-overlay /usr/libexec/cni/ovn-k8s-cni-overlay
+#15 CACHED
+
+#16 [ovnk8s 10/11] COPY LICENSES/ /usr/share/licenses/ovn-kubernetes/
+#16 CACHED
+
+#17 [ovnk8s  2/11] COPY dist/images/install-ovn-ovs.sh /tmp/install-ovn-ovs.sh
+#17 CACHED
+
+#18 [builder 3/3] RUN make bld -C /ovn-kubernetes/dist/images
+#18 CACHED
+
+#19 [ovnk8s  7/11] COPY --chmod=755  --from=builder /ovn-kubernetes/dist/images/git_info /ovn-kubernetes/dist/images/ovnkube.sh /ovn-kubernetes/dist/images/ovnkube-init.sh /ovn-kubernetes/dist/images/ovnkube-node-readiness-check.sh /ovn-kubernetes/dist/images/ovnkube-node-liveness-check.sh /root/
+#19 CACHED
+
+#20 [ovnk8s  8/11] COPY  --from=builder /ovn-kubernetes/dist/images/ovn_k8s.conf /etc/openvswitch/ovn_k8s.conf
+#20 CACHED
+
+#21 [ovnk8s 11/11] WORKDIR /root
+#21 CACHED
+
+#22 exporting to docker image format
+#22 exporting layers done
+#22 rewriting layers with source-date-epoch 1767225600 (2026-01-01 00:00:00 +0000 UTC)
+#22 rewriting layers with source-date-epoch 1767225600 (2026-01-01 00:00:00 +0000 UTC) 8.4s done
+#22 exporting manifest sha256:e42d83d17158899b26ed44afaf5356abe8708684ee86d9d76c4be016a2a882cc 0.0s done
+#22 exporting config sha256:4b97825b6220c39717887b403b98b574ffddc767795bf5bcfdc9c0301dff0235 0.0s done
+#22 sending tarball
+#22 sending tarball 0.4s done
+#22 DONE 8.9s
+
+ [33m3 warnings found (use docker --debug to expand):
+[0m - FromAsCasing: 'as' and 'FROM' keywords' casing do not match (line 4)
+ - FromAsCasing: 'as' and 'FROM' keywords' casing do not match (line 9)
+ - JSONArgsRecommended: JSON arguments recommended for ENTRYPOINT to prevent unintended behavior related to OS signals (line 53)
+cni-ovn: staged 2.4.2 into /tmp/tmp.SAq58m1pg2/dist/2.4.2 (verified against /home/nvke/work/nvke/os-image/packages/cni-ovn/lock/amd64/2.4.2.lock)
+rm -f "/home/nvke/work/nvke/controller/.local/cni"/nke-cni-ovn-*.deb
+cni-ovn: building nvke-cni-ovn-charts-2.4.2_2.4.2_amd64.deb
+using deb packager...
+created package: /home/nvke/work/nvke/controller/.local/cni/nvke-cni-ovn-charts-2.4.2_2.4.2_amd64.deb
+wrote /home/nvke/work/nvke/controller/.local/cni/nvke-cni-ovn-charts-2.4.2_2.4.2_amd64.deb
+cni-ovn: building nvke-cni-ovn-images-2.4.2_2.4.2_amd64.deb
+using deb packager...
+created package: /home/nvke/work/nvke/controller/.local/cni/nvke-cni-ovn-images-2.4.2_2.4.2_amd64.deb
+wrote /home/nvke/work/nvke/controller/.local/cni/nvke-cni-ovn-images-2.4.2_2.4.2_amd64.deb
+dpkg-scanpackages: warning: Packages in archive but missing from override file:
+dpkg-scanpackages: warning:   nvke-cni-ovn-charts-2.4.2 nvke-cni-ovn-images-2.4.2
+dpkg-scanpackages: info: Wrote 2 entries to output Packages file.
+wrote /home/nvke/work/nvke/controller/.local/cni/Packages
+make[1]: Leaving directory '/home/nvke/work/nvke/os-image/packages/cni-ovn'
+/tmp/tmp.SAq58m1pg2/helm.tgz: OK
+dpkg-deb: building package 'nke-e2e-helm' in '/home/nvke/work/nvke/controller/.local/cni/nke-e2e-helm.deb'.
+[build-image] NKE_E2E_DOCKERHUB_MIRROR unset; pull order: local dev cache -> upstream
+Building local agent 9b78436 for amd64 from /home/nvke/work/nvke/agent with CGO_ENABLED=0...
+make[1]: Entering directory '/home/nvke/work/nvke/agent'
+$VERSION is [9b78436]
+$DEB_VERSION is [0.0.0-9b78436]
+GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-X main.VERSION=9b78436 -s -w -buildid=" -o bin/linux_amd64/nvke-agent ./cmd/agent/main.go
+GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-X main.version=9b78436 -s -w -buildid=" -o bin/linux_amd64/nvke-agent-updater ./cmd/updater/main.go
+rm -rf release/agent_9b78436_amd64
+mkdir -p release/agent_9b78436_amd64
+cp -r bin/linux_amd64/* release/agent_9b78436_amd64/
+cp -r scripts/* release/agent_9b78436_amd64/
+tar -czf release/agent_9b78436_amd64.tgz -C release agent_9b78436_amd64
+make[1]: Leaving directory '/home/nvke/work/nvke/agent'
+Assembling SPIRE agent bundle from upstream releases
+  spire-agent        https://github.com/spiffe/spire/releases/download/v1.14.1/spire-1.14.1-linux-amd64-musl.tar.gz
+  tpm_attestor_agent https://github.com/spiffe/spire-tpm-plugin/releases/download/v1.9.0/spire_tpm_plugin_tpm_attestor_agent_linux_amd64_v1.9.0.tar.gz
+  tpm plugin checksum 202de8a53d52ef62107161c0ab6c85ef4c2c8cb00a60a600a19dfddb6a072db8
+Ensuring kindest/node:v1.36.4 is available for linux/amd64...
+v1.36.4: Pulling from kindest/node
+Digest: sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+Status: Image is up to date for kindest/node:v1.36.4
+docker.io/kindest/node:v1.36.4
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 14.89kB done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for docker.io/kindest/node:v1.36.4
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [ 1/33] FROM docker.io/kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+#5 resolve docker.io/kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 384.65MB 0.5s done
+#4 DONE 0.7s
+
+#6 [ 8/33] COPY scripts/prepare-container-network /usr/local/sbin/prepare-container-network
+#6 CACHED
+
+#7 [ 9/33] COPY scripts/nke-container-network.service /etc/systemd/system/nke-container-network.service
+#7 CACHED
+
+#8 [10/33] RUN set -eux;     chmod 0755 /usr/local/sbin/prepare-container-network;     mkdir -p /etc/systemd/system/systemd-udevd.service.d;     printf '[Unit]\nConditionPathIsReadWrite=\n' > /etc/systemd/system/systemd-udevd.service.d/netplan-container.conf;     mkdir -p /etc/systemd/system/ovs-vswitchd.service.d;     printf '[Service]\nExecStartPre=/bin/sh -c "test -e /sys/module/openvswitch || exec modprobe openvswitch"\n'       > /etc/systemd/system/ovs-vswitchd.service.d/no-rmmod-bridge.conf;     SYSTEMD_OFFLINE=1 systemctl enable systemd-networkd.service;     SYSTEMD_OFFLINE=1 systemctl disable systemd-networkd-wait-online.service;     SYSTEMD_OFFLINE=1 systemctl enable nke-container-network.service
+#8 CACHED
+
+#9 [11/33] COPY dsx-identity-ca.crt /tmp/dsx-identity-ca.crt
+#9 CACHED
+
+#10 [ 5/33] COPY scripts/cloud-init-status-shim /usr/local/bin/cloud-init
+#10 CACHED
+
+#11 [ 3/33] COPY scripts/kubeadm-systemverification-shim scripts/update-kubeadm-config-for-containers /usr/local/sbin/
+#11 CACHED
+
+#12 [ 4/33] RUN set -eux;     chmod 0755       /usr/local/sbin/kubeadm-systemverification-shim       /usr/local/sbin/update-kubeadm-config-for-containers;     test -x /usr/bin/kubeadm;     mv /usr/bin/kubeadm /usr/bin/kubeadm.real;     ln -s /usr/local/sbin/kubeadm-systemverification-shim /usr/bin/kubeadm
+#12 CACHED
+
+#13 [ 2/33] RUN set -eux;     printf '%s\n'       '#!/bin/sh'       '# /sbin/reboot shim: reboot(2) sends SIGTERM to PID 1 inside a container, which'       '# systemd ignores. Instead, route through D-Bus so systemd shuts down gracefully'       '# and exits, triggering a Docker container restart (RestartPolicy: always).'       '# On restart, journalctl records a new boot entry, satisfying WaitForNodeUptime.'       'echo "reboot shim: sleeping 1s then systemctl poweroff for container restart"'       'sleep 1'       'systemctl poweroff'       > /usr/local/sbin/reboot-shim;     chmod 0755 /usr/local/sbin/reboot-shim;     ln -sf /usr/local/sbin/reboot-shim /sbin/reboot
+#13 CACHED
+
+#14 [ 7/33] RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends       ca-certificates       openssl       python3       python-is-python3       python3-yaml       openvswitch-switch       netplan.io       dbus       swtpm       swtpm-tools       tpm2-tools       xxd;     rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [ 6/33] RUN chmod 0755 /usr/local/bin/cloud-init
+#15 CACHED
+
+#16 [12/33] RUN set -eux;     if [ -s /tmp/dsx-identity-ca.crt ]; then       install -m 0644 /tmp/dsx-identity-ca.crt /usr/local/share/ca-certificates/dsx-identity-exchange.crt;       update-ca-certificates;     fi;     rm -f /tmp/dsx-identity-ca.crt
+#16 CACHED
+
+#17 [13/33] COPY scripts /tmp/capd-node-scripts
+#17 DONE 3.6s
+
+#18 [14/33] RUN set -eux;     for deb in /tmp/capd-node-scripts/*.deb; do       [ -f "${deb}" ] || continue;       if [ "$(basename "${deb}")" = cni-images.deb ]; then         mkdir -p /usr/lib/nvke/e2e;         cp "${deb}" /usr/lib/nvke/e2e/cni-images.deb;         continue;       fi;       package="$(dpkg-deb --field "${deb}" Package)";       version="$(dpkg-deb --field "${deb}" Version)";       dpkg -i "${deb}";       test "$(dpkg-query --show --showformat='${Version}' "${package}")" = "${version}";     done;     rm -rf /tmp/capd-node-scripts
+#18 0.320 + [ -f /tmp/capd-node-scripts/cni-charts.deb ]
+#18 0.320 + basename /tmp/capd-node-scripts/cni-charts.deb
+#18 0.320 + [ cni-charts.deb = cni-images.deb ]
+#18 0.320 + dpkg-deb --field /tmp/capd-node-scripts/cni-charts.deb Package
+#18 0.322 + package=nvke-cni-ovn-charts-2.4.2
+#18 0.322 + dpkg-deb --field /tmp/capd-node-scripts/cni-charts.deb Version
+#18 0.324 + version=2.4.2
+#18 0.324 + dpkg -i /tmp/capd-node-scripts/cni-charts.deb
+#18 0.376 Selecting previously unselected package nvke-cni-ovn-charts-2.4.2.
+#18 0.383 (Reading database ... 10089 files and directories currently installed.)
+#18 0.384 Preparing to unpack .../cni-charts.deb ...
+#18 0.404 Unpacking nvke-cni-ovn-charts-2.4.2 (2.4.2) ...
+#18 0.478 Setting up nvke-cni-ovn-charts-2.4.2 (2.4.2) ...
+#18 0.581 + dpkg-query --show --showformat=${Version} nvke-cni-ovn-charts-2.4.2
+#18 0.583 + test 2.4.2 = 2.4.2
+#18 0.583 + [ -f /tmp/capd-node-scripts/cni-images.deb ]
+#18 0.583 + basename /tmp/capd-node-scripts/cni-images.deb
+#18 0.583 + [ cni-images.deb = cni-images.deb ]
+#18 0.583 + mkdir -p /usr/lib/nvke/e2e
+#18 0.584 + cp /tmp/capd-node-scripts/cni-images.deb /usr/lib/nvke/e2e/cni-images.deb
+#18 0.674 + continue
+#18 0.674 + [ -f /tmp/capd-node-scripts/helm.deb ]
+#18 0.674 + basename /tmp/capd-node-scripts/helm.deb
+#18 0.675 + [ helm.deb = cni-images.deb ]
+#18 0.675 + dpkg-deb --field /tmp/capd-node-scripts/helm.deb Package
+#18 0.677 + package=nke-e2e-helm
+#18 0.677 + dpkg-deb --field /tmp/capd-node-scripts/helm.deb Version
+#18 0.679 + version=3.20.2
+#18 0.679 + dpkg -i /tmp/capd-node-scripts/helm.deb
+#18 0.704 Selecting previously unselected package nke-e2e-helm.
+#18 0.707 (Reading database ... 10173 files and directories currently installed.)
+#18 0.707 Preparing to unpack .../tmp/capd-node-scripts/helm.deb ...
+#18 0.728 Unpacking nke-e2e-helm (3.20.2) ...
+#18 0.924 Setting up nke-e2e-helm (3.20.2) ...
+#18 1.019 + dpkg-query --show --showformat=${Version} nke-e2e-helm
+#18 1.020 + test 3.20.2 = 3.20.2
+#18 1.020 + rm -rf /tmp/capd-node-scripts
+#18 DONE 1.6s
+
+#19 [15/33] COPY scripts/nke-container-cni-images.service /etc/systemd/system/nke-container-cni-images.service
+#19 DONE 0.2s
+
+#20 [16/33] RUN SYSTEMD_OFFLINE=1 systemctl enable nke-container-cni-images.service
+#20 0.324 Created symlink '/etc/systemd/system/multi-user.target.wants/nke-container-cni-images.service' → '/etc/systemd/system/nke-container-cni-images.service'.
+#20 DONE 0.4s
+
+#21 [17/33] COPY agent.tgz /tmp/agent-src/
+#21 DONE 0.3s
+
+#22 [18/33] COPY scripts/nvke-agent-container-ovs.conf /tmp/nvke-agent-container-ovs.conf
+#22 DONE 0.2s
+
+#23 [19/33] RUN set -eux;     NODE_AGENT_DIR="agent_9b78436_amd64";     cd /tmp/agent-src;     if ls ./*.tgz >/dev/null 2>&1; then tar xf ./*.tgz; fi;     cd "${NODE_AGENT_DIR}";     ./agent-installer.sh || true;     test -f /etc/systemd/system/nvke-agent.service;     mkdir -p /etc/systemd/system/nvke-agent.service.d;     cp /tmp/nvke-agent-container-ovs.conf       /etc/systemd/system/nvke-agent.service.d/container-ovs.conf;     cd /tmp && rm -rf /tmp/agent-src /tmp/nvke-agent-container-ovs.conf
+#23 0.304 + NODE_AGENT_DIR=agent_9b78436_amd64
+#23 0.304 + cd /tmp/agent-src
+#23 0.305 + ls ./agent.tgz
+#23 0.305 + tar xf ./agent.tgz
+#23 0.562 + cd agent_9b78436_amd64
+#23 0.562 + ./agent-installer.sh
+#23 0.566 System has not been booted with systemd as init system (PID 1). Can't operate.
+#23 0.566 Failed to connect to system scope bus via local transport: Host is down
+#23 0.572 No agent binary found in /usr/bin, checking for legacy install...
+#23 0.572 Installing the agent...
+#23 0.590 Installing logrotate config for nvke-execute-scripts.log...
+#23 0.591 Logrotate config installed at /etc/logrotate.d/nvke-execute-scripts
+#23 0.593 System has not been booted with systemd as init system (PID 1). Can't operate.
+#23 0.593 Failed to connect to system scope bus via local transport: Host is down
+#23 0.593 Enabling and starting the agent service...
+#23 0.596 Created symlink '/etc/systemd/system/nke-agent.service' → '/etc/systemd/system/nvke-agent.service'.
+#23 0.596 Created symlink '/etc/systemd/system/multi-user.target.wants/nvke-agent.service' → '/etc/systemd/system/nvke-agent.service'.
+#23 0.598 System has not been booted with systemd as init system (PID 1). Can't operate.
+#23 0.598 Failed to connect to system scope bus via local transport: Host is down
+#23 0.600 System has not been booted with systemd as init system (PID 1). Can't operate.
+#23 0.600 Failed to connect to system scope bus via local transport: Host is down
+#23 0.600 nvke-agent is not running.
+#23 0.600 + true
+#23 0.600 + test -f /etc/systemd/system/nvke-agent.service
+#23 0.600 + mkdir -p /etc/systemd/system/nvke-agent.service.d
+#23 0.600 + cp /tmp/nvke-agent-container-ovs.conf /etc/systemd/system/nvke-agent.service.d/container-ovs.conf
+#23 0.601 + cd /tmp
+#23 0.601 + rm -rf /tmp/agent-src /tmp/nvke-agent-container-ovs.conf
+#23 DONE 0.7s
+
+#24 [20/33] COPY spire-agent.tgz /tmp/spire-agent-src/
+#24 DONE 0.3s
+
+#25 [21/33] RUN set -eux;     mkdir -p /tmp/spire-agent-bundle;     tar -xzf /tmp/spire-agent-src/spire-agent.tgz --strip-components=1 -C /tmp/spire-agent-bundle;     cd /tmp/spire-agent-bundle;     ./install.sh || true;     test -x /usr/local/bin/spire-agent || test -x /opt/spire/bin/spire-agent;     cd /tmp && rm -rf /tmp/spire-agent-src /tmp/spire-agent-bundle
+#25 0.347 + mkdir -p /tmp/spire-agent-bundle
+#25 0.348 + tar -xzf /tmp/spire-agent-src/spire-agent.tgz --strip-components=1 -C /tmp/spire-agent-bundle
+#25 0.673 + cd /tmp/spire-agent-bundle
+#25 0.673 + ./install.sh
+#25 0.910 + test -x /usr/local/bin/spire-agent
+#25 0.910 + cd /tmp
+#25 0.910 + rm -rf /tmp/spire-agent-src /tmp/spire-agent-bundle
+#25 DONE 1.0s
+
+#26 [22/33] COPY dsx-imds-node-attestor-agent /tmp/dsx-imds-node-attestor-agent
+#26 DONE 0.2s
+
+#27 [23/33] RUN set -eux;     if [ -s /tmp/dsx-imds-node-attestor-agent ]; then       install -m 0755 /tmp/dsx-imds-node-attestor-agent         /usr/local/lib/spire-agent/dsx-imds-node-attestor-agent;       checksum="$(sha256sum /usr/local/lib/spire-agent/dsx-imds-node-attestor-agent | cut -d' ' -f1)";       printf 'DSX_IMDS_PLUGIN_CHECKSUM=%s\n' "${checksum}" >> /etc/spire-agent/spire-agent.env;     fi;     rm -f /tmp/dsx-imds-node-attestor-agent
+#27 0.323 + [ -s /tmp/dsx-imds-node-attestor-agent ]
+#27 0.323 + rm -f /tmp/dsx-imds-node-attestor-agent
+#27 DONE 0.4s
+
+#28 [24/33] RUN set -eux;     mkdir -p /etc/systemd/system/spire-agent.service.d;     case "tpm" in       tpm)         printf '%s\n'           '[Unit]'           'Requires=swtpm-local.service'           'After=swtpm-local.service'           ''           '[Service]'           'User=root'           'Group=root'           'SupplementaryGroups='           > /etc/systemd/system/spire-agent.service.d/override.conf         ;;       joinToken | dsxImds)         printf '%s\n'           '[Service]'           'User=root'           'Group=root'           'SupplementaryGroups='           > /etc/systemd/system/spire-agent.service.d/override.conf         ;;       *)         echo "Unsupported CAPD_SPIRE_ATTESTATION_METHOD=tpm" >&2;         exit 1         ;;     esac
+#28 0.345 + mkdir -p /etc/systemd/system/spire-agent.service.d
+#28 0.346 + printf %s\n [Unit] Requires=swtpm-local.service After=swtpm-local.service  [Service] User=root Group=root SupplementaryGroups=
+#28 DONE 0.4s
+
+#29 [25/33] COPY scripts/local-tpm-char-device scripts/local-start-vtpm-proxy scripts/local-init-tpm-state /usr/local/bin/
+#29 DONE 0.3s
+
+#30 [26/33] COPY systemd/swtpm-local.service /etc/systemd/system/
+#30 DONE 0.2s
+
+#31 [27/33] RUN set -eux;     install -d -m 0755 /var/lib/swtpm;     chmod 0755       /usr/local/bin/local-tpm-char-device       /usr/local/bin/local-start-vtpm-proxy       /usr/local/bin/local-init-tpm-state;     chmod 0644 /etc/systemd/system/swtpm-local.service
+#31 0.315 + install -d -m 0755 /var/lib/swtpm
+#31 0.316 + chmod 0755 /usr/local/bin/local-tpm-char-device /usr/local/bin/local-start-vtpm-proxy /usr/local/bin/local-init-tpm-state
+#31 0.353 + chmod 0644 /etc/systemd/system/swtpm-local.service
+#31 DONE 0.4s
+
+#32 [28/33] RUN echo 'KUBELET_EXTRA_ARGS=--runtime-cgroups=/system.slice/containerd.service --fail-swap-on=false'       > /etc/default/kubelet
+#32 DONE 0.4s
+
+#33 [29/33] RUN set -eux;     NKE_AGENT_SPIFFE_ARG="";     if /usr/local/bin/nvke-agent --help 2>&1 | grep -q -- "-enable-spiffe"; then       NKE_AGENT_SPIFFE_ARG=" --enable-spiffe";     fi;     NKE_AGENT_BUNDLE_ARGS="";     if [ -n "" ]; then       NKE_AGENT_BUNDLE_ARGS=" --bundle-server-url ";     fi;     if [ -n "" ]; then       NKE_AGENT_BUNDLE_ARGS="${NKE_AGENT_BUNDLE_ARGS} --index-file-url ";     fi;     printf '%s\n'       "AGENT_ARGS=\"--disable-mlx5-rescan${NKE_AGENT_SPIFFE_ARG} --secure-server-port 15005${NKE_AGENT_BUNDLE_ARGS}\""       'NKE_LOCAL_DEV=true'       > /etc/default/nvke-agent
+#33 0.318 + NKE_AGENT_SPIFFE_ARG=
+#33 0.318 + /usr/local/bin/nvke-agent --help
+#33 0.318 + grep -q -- -enable-spiffe
+#33 0.326 + NKE_AGENT_BUNDLE_ARGS=
+#33 0.326 + [ -n  ]
+#33 0.326 + [ -n  ]
+#33 0.326 + printf %s\n AGENT_ARGS="--disable-mlx5-rescan --secure-server-port 15005" NKE_LOCAL_DEV=true
+#33 DONE 0.4s
+
+#34 [30/33] RUN set -eu;     mirror_block() {       [ -n "" ] || return 0;       printf '[host."https://%s"]\n  capabilities = ["pull", "resolve"]\n\n' "";     };     mkdir -p /etc/containerd/certs.d/docker.io /etc/containerd/certs.d/registry.k8s.io;     { printf 'server = "https://registry-1.docker.io"\n\n'; mirror_block;       printf '[host."http://registry-mirror:5000"]\n  capabilities = ["pull", "resolve"]\n'; }       > /etc/containerd/certs.d/docker.io/hosts.toml;     { printf 'server = "https://registry.k8s.io"\n\n'; mirror_block;       printf '[host."http://registry-k8s-mirror:5000"]\n  capabilities = ["pull", "resolve"]\n'; }       > /etc/containerd/certs.d/registry.k8s.io/hosts.toml;     echo "--- /etc/containerd/certs.d/docker.io/hosts.toml";     cat /etc/containerd/certs.d/docker.io/hosts.toml;     echo "--- /etc/containerd/certs.d/registry.k8s.io/hosts.toml";     cat /etc/containerd/certs.d/registry.k8s.io/hosts.toml
+#34 0.332 --- /etc/containerd/certs.d/docker.io/hosts.toml
+#34 0.333 server = "https://registry-1.docker.io"
+#34 0.333 
+#34 0.333 [host."http://registry-mirror:5000"]
+#34 0.333   capabilities = ["pull", "resolve"]
+#34 0.333 --- /etc/containerd/certs.d/registry.k8s.io/hosts.toml
+#34 0.333 server = "https://registry.k8s.io"
+#34 0.333 
+#34 0.333 [host."http://registry-k8s-mirror:5000"]
+#34 0.333   capabilities = ["pull", "resolve"]
+#34 DONE 0.4s
+
+#35 [31/33] COPY systemd/etcd-data-dir.service /etc/systemd/system/
+#35 DONE 0.2s
+
+#36 [32/33] RUN set -eux;     useradd -r -s /bin/false -d /var/lib/etcd etcd;     chmod 0644 /etc/systemd/system/etcd-data-dir.service
+#36 0.330 + useradd -r -s /bin/false -d /var/lib/etcd etcd
+#36 0.537 + chmod 0644 /etc/systemd/system/etcd-data-dir.service
+#36 DONE 0.6s
+
+#37 [33/33] RUN set -eux;     SYSTEMD_OFFLINE=1 systemctl daemon-reload;     SYSTEMD_OFFLINE=1 systemctl disable nke-attestation.service 2>/dev/null || true;     SYSTEMD_OFFLINE=1 systemctl enable nvke-agent.service spire-agent.service etcd-data-dir.service;     if [ "tpm" = tpm ]; then       SYSTEMD_OFFLINE=1 systemctl enable swtpm-local.service;     else       SYSTEMD_OFFLINE=1 systemctl disable swtpm-local.service 2>/dev/null || true;     fi
+#37 0.323 + SYSTEMD_OFFLINE=1 systemctl daemon-reload
+#37 0.326 Running in chroot, ignoring command 'daemon-reload'
+#37 0.326 + SYSTEMD_OFFLINE=1 systemctl disable nke-attestation.service
+#37 0.329 + SYSTEMD_OFFLINE=1 systemctl enable nvke-agent.service spire-agent.service etcd-data-dir.service
+#37 0.332 Created symlink '/etc/systemd/system/multi-user.target.wants/spire-agent.service' → '/etc/systemd/system/spire-agent.service'.
+#37 0.332 Created symlink '/etc/systemd/system/multi-user.target.wants/etcd-data-dir.service' → '/etc/systemd/system/etcd-data-dir.service'.
+#37 0.332 + [ tpm = tpm ]
+#37 0.332 + SYSTEMD_OFFLINE=1 systemctl enable swtpm-local.service
+#37 0.334 Created symlink '/etc/systemd/system/multi-user.target.wants/swtpm-local.service' → '/etc/systemd/system/swtpm-local.service'.
+#37 DONE 0.4s
+
+#38 exporting to image
+#38 exporting layers
+#38 exporting layers 9.8s done
+#38 exporting manifest sha256:8f62b51260a7954a834a5378ac2febda1ed7d72736c0d569c40db6f41a69a500 0.1s done
+#38 exporting config sha256:c97a5126fb4f8d3c3e6654e30a2dce9b6f8cf27cf3ca6458c8e29132c02dde36 0.1s done
+#38 exporting attestation manifest sha256:2a2693fecfe55abfa7e7c1c28431b478b15e0f99713147709a9d8e18b0e707c3 0.1s done
+#38 exporting manifest list sha256:bdfb9118e544afa591a2813139bf109f1974887c563d8797fe9907bd506b8b58
+#38 exporting manifest list sha256:bdfb9118e544afa591a2813139bf109f1974887c563d8797fe9907bd506b8b58 0.1s done
+#38 naming to docker.io/library/cwe-capd-kindest-node:local 0.0s done
+#38 unpacking to docker.io/library/cwe-capd-kindest-node:local
+#38 unpacking to docker.io/library/cwe-capd-kindest-node:local 2.7s done
+#38 DONE 12.9s
+Starting Docker Hub pull-through cache...
+✅ Registry mirror started
+Starting registry.k8s.io pull-through cache...
+✅ registry.k8s.io mirror started
+Installing CAPI core + CAPD providers...
+Fetching providers
+Installing cert-manager version="v1.21.1"
+Waiting for cert-manager to be available...
+Installing provider="cluster-api" version="v1.13.6" targetNamespace="capi-system"
+Installing provider="bootstrap-kubeadm" version="v1.13.6" targetNamespace="capi-kubeadm-bootstrap-system"
+Installing provider="control-plane-kubeadm" version="v1.13.6" targetNamespace="capi-kubeadm-control-plane-system"
+Installing provider="infrastructure-docker" version="v1.13.6" targetNamespace="capd-system"
+
+Your management cluster has been initialized successfully!
+
+You can now create your first workload cluster by running the following:
+
+  clusterctl generate cluster [name] --kubernetes-version [version] | kubectl apply -f -
+
+Waiting for CAPI and CAPD controllers to be ready...
+Waiting for deployment "capi-controller-manager" rollout to finish: 0 of 1 updated replicas are available...
+deployment "capi-controller-manager" successfully rolled out
+Waiting for deployment "capd-controller-manager" rollout to finish: 0 of 1 updated replicas are available...
+deployment "capd-controller-manager" successfully rolled out
+make[1]: Entering directory '/home/nvke/work/nvke/controller'
+SPIRE CSI driver not registered yet; patched pods become Ready after tilt up
+patching capi-system/capi-controller-manager
+deployment.apps/capi-controller-manager patched
+patching capi-kubeadm-control-plane-system/capi-kubeadm-control-plane-controller-manager
+deployment.apps/capi-kubeadm-control-plane-controller-manager patched
+patching capi-kubeadm-bootstrap-system/capi-kubeadm-bootstrap-controller-manager
+deployment.apps/capi-kubeadm-bootstrap-controller-manager patched
+patching capd-system/capd-controller-manager
+deployment.apps/capd-controller-manager patched
+make[1]: Leaving directory '/home/nvke/work/nvke/controller'
+✅ CAPD management cluster is ready
+Next step: tilt up
+The bgp-containers Tilt provider starts the kube-vip BGP peer by default
+make: Leaving directory '/home/nvke/work/nvke/controller'
