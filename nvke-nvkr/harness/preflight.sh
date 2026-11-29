@@ -2,11 +2,15 @@
 # Phase 0 preflight for NVKE quickstart-local. Run ON the VM.
 # Exit 0 = all gates pass. Any FAIL = stop (fix or terminate the VM).
 set -u
+# PROFILE=post1 (quickstart-local, docs min 6 CPU/12 GiB) or post2 (local-site, 10 CPU/24 GiB)
+PROFILE=${PROFILE:-post1}
+if [[ $PROFILE == post2 ]]; then MINCPU=10; MINRAM=23; else MINCPU=6; MINRAM=11; fi
 fail=0
 pass() { printf 'PASS  %s\n' "$1"; }
 bad()  { printf 'FAIL  %s\n' "$1"; fail=1; }
 info() { printf 'INFO  %s\n' "$1"; }
 
+info "profile: $PROFILE (min ${MINCPU} CPU / ${MINRAM}+ GiB)"
 info "date: $(date -u +%FT%TZ)"
 info "os: $(. /etc/os-release; echo "$PRETTY_NAME")"
 info "kernel: $(uname -r)"
@@ -14,8 +18,8 @@ info "kernel: $(uname -r)"
 . /etc/os-release
 [[ "$ID" == "ubuntu" && "$VERSION_ID" == "24.04" ]] && pass "Ubuntu 24.04" || bad "OS is $PRETTY_NAME (want Ubuntu 24.04)"
 
-c=$(nproc); [[ $c -ge 10 ]] && pass "CPU $c (>=10)" || bad "CPU $c (<10)"
-m=$(free -g | awk '/^Mem:/{print $2}'); [[ $m -ge 23 ]] && pass "RAM ${m}G (>=24)" || bad "RAM ${m}G (<24)"
+c=$(nproc); [[ $c -ge $MINCPU ]] && pass "CPU $c (>=$MINCPU)" || bad "CPU $c (<$MINCPU)"
+m=$(free -g | awk '/^Mem:/{print $2}'); [[ $m -ge $MINRAM ]] && pass "RAM ${m}G (>=$MINRAM)" || bad "RAM ${m}G (<$MINRAM)"
 d=$(df -BG --output=size / | tail -1 | tr -dc 0-9); u=$(df --output=pcent / | tail -1 | tr -dc 0-9)
 [[ $d -ge 100 ]] && pass "disk ${d}G (>=100)" || bad "disk ${d}G (<100)"
 [[ $u -lt 70 ]] && pass "disk use ${u}% (<70)" || bad "disk use ${u}% (>=70)"
