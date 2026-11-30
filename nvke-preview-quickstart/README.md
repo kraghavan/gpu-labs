@@ -56,7 +56,8 @@ rule; it isn't settled once a firewall stall is accounted for. Full detail, incl
 
 - **One manual fix, run 1:** Vultr's Ubuntu image ships `ufw` at
   default-deny, which silently dropped kind pods' traffic to mock-NICo on
-  the host. Fixed with `ufw allow in from 172.16.0.0/12`. Not an NVKE bug;
+  the host. Fixed with `ufw allow in from 172.16.0.0/12` (broader than needed;
+  see RESULTS for a narrower, untested rule). Not an NVKE bug;
   the quickstart just doesn't mention host firewalls.
 - NVKE's own provisioning time is flat across runs (226/221/221 s); the
   cold/warm gap is all image pulls and builds.
