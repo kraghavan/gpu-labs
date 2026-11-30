@@ -49,11 +49,20 @@ Ubuntu image ships `ufw` active with `Default: deny (incoming)` and only
 in `runs/e1-run1-cold/fixes.tsv`:
 
 ```
-ufw allow in from 172.16.0.0/12   # Docker/kind bridges only; nothing new exposed publicly
+ufw allow in from 172.16.0.0/12   # what was run: broad, see below
 tilt trigger capnico-credentials
 ```
 
 The controller was green 46 s later. Runs 2 and 3 needed no fixes.
+
+That rule is broader than needed: `172.16.0.0/12` is the whole 172.16–172.31
+private range, on every port, not just the Docker/kind bridges. It exposes
+nothing to the public internet, but on a VM attached to a private network it
+would also admit other hosts in that range. A narrower rule would allow only
+the kind network (probably kind's default `172.18.0.0/16`, given the probe's
+gateway `172.18.0.1`; the subnet wasn't recorded) on port 18080, e.g.
+`ufw allow in from 172.18.0.0/16 to any port 18080 proto tcp`. **Not tested**;
+other host-side services (BGP peer, registry mirrors) may need their own rules.
 This is an environment issue, not an NVKE bug; the quickstart's
 prerequisites just don't mention host firewalls.
 
@@ -185,8 +194,10 @@ binary itself (e.g. `2026-11-30 00:17:57` in A vs `00:21:57` in B),
 while the files inside are clamped to `1970-01-01`. The image config's
 `created` is pinned (`2026-10-29T01:07:19Z`) in both. The extracted
 `controller` binary is **byte-identical** (`b3be889b…`), as are the
-`LICENSE`/`NOTICE` files in the smallest differing layer. So the bytes
-that matter reproduce; the digests differ only because of tar metadata.
+`LICENSE`/`NOTICE` files in the smallest differing layer. So the payloads
+compared reproduce, and the digest difference traces to archive metadata,
+principally directory timestamps. Not every file in every layer was compared,
+so this doesn't prove the whole image is identical apart from timestamps.
 The image-bound chart differs as a knock-on effect, since it embeds the
 image digest.
 
