@@ -189,9 +189,10 @@ SBOMs (CycloneDX): controller 168 components, `nvkectl` 94, chart 1.
 layers (base image) are identical. The last 5 differ, at the same sizes
 (one is 4,336 vs 4,337 bytes). Every differing layer carries **build-time
 timestamps on directories** it creates (`usr/local/bin/`,
-`opt/spiffe/bin/`, `licenses/`, `profiles/`) and on the `controller`
-binary itself (e.g. `2026-11-30 00:17:57` in A vs `00:21:57` in B),
-while the files inside are clamped to `1970-01-01`. The image config's
+`opt/spiffe/bin/`, `licenses/`, `profiles/`); e.g. `licenses/` is
+`2026-11-30 00:17:57` in A vs `00:21:57` in B. The `controller` binary
+also keeps its build-time mtime (`00:17:54` in A). Every other file in
+those five layers is clamped to `1970-01-01` (listed in build A). The image config's
 `created` is pinned (`2026-10-29T01:07:19Z`) in both. The extracted
 `controller` binary is **byte-identical** (`b3be889b…`), as are the
 `LICENSE`/`NOTICE` files in the smallest differing layer. So the payloads
