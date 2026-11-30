@@ -23,6 +23,8 @@ scripts/
   03-e2-day2.sh         # E2: validation 400s, PATCH 409, PDB drain timing, auto mode, scaling
   04-teardown-quickstart.sh  # documented clean-up after E2
   05-e3-nvkr-build.sh   # E3: NVKR quickstart build twice (second with caches cleared), compare digests
+  aux-etcd-rollout-watch.sh   # unplanned: polled the etcd-encryption rollout after E2a
+  aux-chain-teardown-e3.sh    # ran teardown then E3 unattended on the VM
 predictions.md          # pre-registered predictions, frozen before any run
 runs/                   # raw per-run logs: stages.tsv, timeline.tsv, fixes.tsv, tilt.log.gz
 RESULTS.md              # full results (after E2/E3)

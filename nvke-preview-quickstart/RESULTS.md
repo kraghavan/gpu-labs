@@ -6,6 +6,13 @@ NVKE commit `9b78436` (2026-11-26), NVKR commit `30c7e9e` (2026-11-24),
 [`predictions.md`](./predictions.md) were committed before the first run
 (`a5728fb`); each is scored below, misses included.
 
+Environment note: `predictions.md` says Vultr's image was 22.04 "despite the
+console showing 24.04". More precisely: after a console *Change OS* to 24.04,
+the console reported 24.04 but the VM still booted 22.04 (cloud-init log:
+`26.1-0ubuntu1~22.04.1`). I can't tell whether the reinstall never ran or
+something else happened, so I upgraded in place
+(`runs/phase0-vm-setup/upgrade*.log.gz`).
+
 Scope reminder: mock-NICo nodes are Docker containers. Nothing here says
 anything about real hardware, GPUs, NICo, or production behaviour.
 
@@ -70,22 +77,26 @@ prerequisites just don't mention host firewalls.
 | P1.1b | That gap is at least 2 minutes | **Miss** | Median 26 s. The docs say "usually a few minutes"; on mock-NICo it is well under one. |
 | P1.2 | First run needs a fix not in the doc, on a machine meeting every documented prerequisite | **Pass, with a caveat** | The fix was for Vultr's default firewall, not NVKE. By the pre-registered rule it counts. |
 | P1.2b | If so, the cause is tooling versions | **Miss** | The cause was the host firewall. |
-| P1.8 | Cold run at least 2× slower than warm median | **Pass on raw numbers, can't be settled stall-free** | 1,886 s vs 578 s = 3.3×. The firewall stall took up to ~15 min of run 1's Tilt stage; its exact start wasn't recorded, so the ratio without the stall can't be computed and could be below 2×. |
+| P1.8 | Cold run at least 2× slower than warm median | **Pass on raw numbers, can't be settled stall-free** | 1,886 s vs 578 s = 3.3×. But run 1's Tilt stage (1,313 s) includes the firewall stall, and I didn't record when the probe first failed. The fix went in 21 min after Tilt started and the controller was ready 46 s later. Bounds: if a stall-free cold Tilt were as fast as a warm one (~183 s), run 1 would be ~758 s (1.3×); if none of the 1,313 s was stall, 3.3×. The true stall-free ratio is somewhere in between, so this prediction isn't really settled. |
 
 ### Observations
 
 - **NVKE's own provisioning time doesn't change between runs**: 226, 221
   and 221 s from create to `Provisioned`. The cold/warm gap comes entirely
   from setup (image pulls, builds), not from NVKE.
-- **Version mismatch in the docs (verified):** `supported-platforms.md`
-  pins supported Kubernetes at 1.36.3; the quickstart builds and runs
-  1.36.4 (`cli/examples/nico-mock-cluster.yaml`, nodes report `v1.36.4`).
+- **The quickstart runs an unlisted Kubernetes patch version:**
+  `supported-platforms.md` pins supported Kubernetes at 1.36.3; the
+  quickstart builds and runs 1.36.4 (nodes report `v1.36.4`). This is
+  deliberate: `cli/examples/nico-mock-cluster.yaml` says the version must
+  match the node image `capd-up` builds. It's still worth a line in the
+  docs, since a reader comparing the two pages will notice.
 - **The old name "Forge" is still in the code path:** the quickstart's
   CAPNICo credentials secret sets `apiName="forge"`.
 - **Go pin mismatch:** NVKE's `supported-platforms.md` says NVKR pins Go
   1.27.2 in `.go-version`; NVKR's `.go-version` at `30c7e9e` says 1.27.4.
-- `nvkectl create cluster` prints a trace ID per request, so the
-  controller emits traces from the CLI's requests.
+- `nvkectl create cluster` prints a trace ID with each request. That
+  suggests request tracing is wired through; I didn't check where the
+  trace goes (that's Post 2's job).
 
 ## E2 — day-2 behaviours
 
@@ -100,8 +111,8 @@ Status codes come from raw `curl` calls to the API; the matching
 | P1.5d | `nvkectl patch nodepool` accepts only `desiredNodeCount` | **Pass** | `maxSurge`, `recycleBudget`, `kubernetesVersion` all rejected with `validating patch: json: unknown field …`; `desiredNodeCount` accepted. The rejection happens in the CLI before any request is sent. |
 | P1.3b | Invalid specs return 400 and create nothing | **Pass** (5/5) | See messages below. Cluster count was 1 before and after. |
 | P1.3c | Unknown release name accepted, fails later | **Not testable** | The mock-NICo spec passes machine templates through `infra` and has no `release` field. |
-| P1.5c | Lowering `desiredNodeCount` removes no running node | **Pass** | Scaled 1→2 (second worker `Ready` in 55 s), then back to 1: still 2 workers 300 s later. |
-| P1.4 | PDB-protected pod force-deleted ~100 s after evictions start (±15 s) | **Pass** | `DELETE /api/nodes/<id>` → 202; node cordoned at +4 s; pod (PDB `minAvailable: 1`, 1 replica) gone at +103 s: **99 s from cordon to delete**. With the pool back at its desired count, no replacement was created (still 1 worker 120 s later). |
+| P1.5c | Lowering `desiredNodeCount` removes only pending nodes | **Pass (half tested)** | Scaled 1→2 (second worker `Ready` in 55 s), then back to 1: still 2 workers 300 s later, so running nodes are not removed. The other half, that *pending* nodes are removed, wasn't tested: mock nodes become `Ready` too fast to catch one pending. |
+| P1.4 | PDB-protected pod force-deleted ~100 s after evictions start (±15 s) | **Pass** | `DELETE /api/nodes/<id>` → 202; node cordoned at +4 s; pod (PDB `minAvailable: 1`, 1 replica) gone at +103 s: **99 s from cordon to delete** (2 s polling, so ±2 s). With the pool back at its desired count, no replacement was created (still 1 worker 120 s later). |
 | P1.5b | Hand-removed node label not re-applied | **Pass** | Removed `tier=compute` from the original worker at 23:32:48; still absent at 23:42:53. |
 | P1.5 | Auto mode marks but never drains or deletes | **Pass** | `recycleBudget: 1` + pool `kubernetesVersion: 1.36.3` (both 200). `markedForRecycling=True` and node condition `nvke.nvidia.com/NeedsRecycle=True` within 10 s; same node, not cordoned, not deleted after 15 min. |
 | P1.3 | Second PATCH during an operation returns 409 naming it | **Pass** | `enableEtcdEncryption: true` → 200, status `Updating`; immediate `enableCPNodeRecycling: true` → **409** `cluster update rejected: etcd_encryption in progress since 2026-11-29T23:57:54Z (enabling etcd encryption)`. |
@@ -193,7 +204,7 @@ the usual fix for this pattern; I haven't tested it here.
 | | Pass | Miss | Not testable |
 |---|---|---|---|
 | E1 | P1.1, P1.2 (caveat), P1.8 (caveat) | P1.1b, P1.2b | |
-| E2 | P1.3, P1.3b, P1.4, P1.5, P1.5b, P1.5c, P1.5d | | P1.3c |
+| E2 | P1.3, P1.3b, P1.4, P1.5, P1.5b, P1.5c (half tested), P1.5d | | P1.3c |
 | E3 | P1.6 (narrowly), P1.6b | | |
 | **Total** | **12** | **2** | **1** |
 
