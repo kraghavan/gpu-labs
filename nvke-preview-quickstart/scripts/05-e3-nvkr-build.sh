@@ -12,7 +12,7 @@ REPO=https://github.com/dsx-ai-factory/nvkr.git
 OUT=$HOME/runs/e3; mkdir -p "$OUT"
 
 build() {  # build <A|B>
-  local id=$1 dir=$HOME/e3/$id; local o=$OUT/$id; mkdir -p "$o"
+  local id=$1; local dir=$HOME/e3/$id o=$OUT/$id; mkdir -p "$o"
   rm -rf "$dir"; mkdir -p "$dir"; cd "$dir"
   git init -q nvkr && cd nvkr && git remote add origin "$REPO" && git fetch -q --depth 1 origin "$SHA" && git checkout -q FETCH_HEAD
   { echo "nvkr_sha: $(git rev-parse HEAD)"; echo "go_version_file: $(cat .go-version)"; echo "start_utc: $(date -u +%FT%TZ)"

@@ -128,6 +128,75 @@ Validation messages (P1.3b), verbatim:
   error could come from a name clash. Each message names the field under
   test.
 
+### Unplanned observations after E2 (not pre-registered)
+
+- **The etcd-encryption rollout didn't progress in 10 minutes.** After
+  E2a's `enableEtcdEncryption: true`, the cluster sat at `Updating` with
+  `etcdEncrypted: false` and the same single control-plane node from
+  23:57:54 to at least 00:08:03 (`runs/e2-day2/etcd-rollout-observation.tsv`).
+  This cluster had one control-plane node, `maxSurge: 0` and
+  `enableCPNodeRecycling: false`. The docs say that with recycling off,
+  "nodes that need replacement are reported as pending and wait for you",
+  so this looks like documented behaviour, not a hang. I didn't test it
+  further.
+- **DELETE isn't blocked by an in-progress update.** Unlike PATCH (409),
+  `nvkectl delete cluster` during that `Updating` state was accepted, and
+  the cluster was gone within one 10-second poll
+  (`runs/e2-day2/teardown.log`).
+
 ## E3 — NVKR local build
 
-_Pending._
+[`05-e3-nvkr-build.sh`](./scripts/05-e3-nvkr-build.sh): NVKR's documented
+`bash scripts/nvkr-quickstart.sh --install-go`, twice, from NVKR commit
+`30c7e9e`, each in a fresh clone. Before build B, Docker build cache
+(12.26 GB → 0 B), unused volumes, the Go build cache and NVKR caches were
+cleared. Pulled base images were **not** removed. Raw data:
+`runs/e3-nvkr-build/`.
+
+| | Build A | Build B (caches cleared) |
+|---|---|---|
+| wall time | 204 s | 191 s |
+| result | `status: complete`, `observed outputs: 3` | same |
+| `nvkectl` binary | `0d433602…` | **identical** |
+| source chart `nvke-controller-0.23.0.tgz` | `141622cb…` | **identical** |
+| controller image `oci.tar` | `162edd40…` | **different** (`44b05757…`) |
+| `lifecycle.json` observed digests | controller `d425a6d6…`, chart `d669fd06…`, nvkectl `195b9612…` | controller and image-bound chart differ; nvkectl identical |
+
+SBOMs (CycloneDX): controller 168 components, `nvkectl` 94, chart 1.
+
+**Why the controller image differs.** Layer by layer, the first 13
+layers (base image) are identical. The last 5 differ, at the same sizes
+(one is 4,336 vs 4,337 bytes). Every differing layer carries **build-time
+timestamps on directories** it creates (`usr/local/bin/`,
+`opt/spiffe/bin/`, `licenses/`, `profiles/`) and on the `controller`
+binary itself (e.g. `2026-11-30 00:17:57` in A vs `00:21:57` in B),
+while the files inside are clamped to `1970-01-01`. The image config's
+`created` is pinned (`2026-10-29T01:07:19Z`) in both. The extracted
+`controller` binary is **byte-identical** (`b3be889b…`), as are the
+`LICENSE`/`NOTICE` files in the smallest differing layer. So the bytes
+that matter reproduce; the digests differ only because of tar metadata.
+The image-bound chart differs as a knock-on effect, since it embeds the
+image digest.
+
+NVKR doesn't claim reproducible builds ("Supported verification does not
+establish exact-byte reproduction"), so this is an observation, not a
+defect. BuildKit's `rewrite-timestamp=true` with `SOURCE_DATE_EPOCH` is
+the usual fix for this pattern; I haven't tested it here.
+
+| ID | Prediction | Result | Notes |
+|---|---|---|---|
+| P1.6 | Two clean builds give different image digests | **Pass, narrowly** | The controller image and image-bound chart differ; `nvkectl` and the source chart are byte-identical. Root cause: unclamped directory and binary mtimes in the final image layers. The binary inside is identical. |
+| P1.6b | The local build output is unsigned | **Pass** | 3 observed outputs, none a signature; no signing fields in `lifecycle.json`. `sign/release` appears only in the printed hosted-pipeline graph. The 12 "signature-like" filenames my script found are NVKE source files with "attestation" in their names (TPM tests, a DB migration), not signatures. |
+
+## Scorecard
+
+| | Pass | Miss | Not testable |
+|---|---|---|---|
+| E1 | P1.1, P1.2 (caveat), P1.8 (caveat) | P1.1b, P1.2b | |
+| E2 | P1.3, P1.3b, P1.4, P1.5, P1.5b, P1.5c, P1.5d | | P1.3c |
+| E3 | P1.6 (narrowly), P1.6b | | |
+| **Total** | **12** | **2** | **1** |
+
+Both misses are in E1 and both are about the environment rather than
+NVKE: the `Provisioned`→`Ready` gap on mock-NICo is ~26 s, not minutes,
+and the first-run failure was a host firewall, not tool versions.

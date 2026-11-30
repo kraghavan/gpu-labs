@@ -1,0 +1,264 @@
+--- before
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          18        1         8.208GB   6.325GB (77%)
+Containers      1         1         40.96kB   0B (0%)
+Local Volumes   7         1         5.861GB   133.6MB (2%)
+Build Cache     209       0         12.26GB   9.665GB
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+ly005h7q1zbzlk312xir247t8               	true 		23.66MB   	About an hour ago
+78zpjzou4lgtrovq5gjp1xvxr*              	true 	4.096kB   	About an hour ago
+ouijqt4yxahtsgvhaac8ubjkc               	true 	33.03kB   	53 minutes ago
+xp62be7x3celfkjl3xu3vzkws*              	true 	384.6MB   	53 minutes ago
+u5c8dt5yr10vie7u3898lmw0r*              	true 	8.192kB   	53 minutes ago
+w0pcinqw27cduob9svr326hsf*              	true 	8.192kB   	51 minutes ago
+z3irlt5wwc5g47fy5p5l6pgyl               	true 	685.7kB   	51 minutes ago
+okvn0fp3p2z2q9c89bh3bqbjq*              	true 	4.096kB   	About an hour ago
+ncdeckhbt9az539d8jkjblc1t               	true 	33.03kB   	2 hours ago
+v85g15albgd7iz5if71e7ag30*              	true 	384.6MB   	About an hour ago
+7i85xj21axzvpv2szos9f0uq0*              	true 	384.6MB   	2 hours ago
+lgp0qvzzs8s9mzq1iamg3z7us               	true 	616.7kB   	53 minutes ago
+208i2z62t8uomh9eyncm8vonz*              	true 	4.096kB   	About an hour ago
+v668qzc6g5f47j2jyjtlnggcr*              	true 	104.2MB   	About an hour ago
+d81c4m60xgzthelvkrawaoa6t*              	true 	12.29kB   	51 minutes ago
+36mg7v89rxy1uynxywmjbdztu               	true 	33.03kB   	About an hour ago
+3dy3wiriw8rtvry3uloqr35c0*              	true 	4.096kB   	2 hours ago
+535at522twala33mrk4bjzz5s               	true 	67.47kB   	2 hours ago
+hiaq9rmgq2aglo2gm1zw52kux*              	true 	104.2MB   	About an hour ago
+9d8ekpweswu5cg0ggn54yk1rd               	true 	4.922MB   	About an hour ago
+o2nqej5ftclz9qy38opojepf1               	true 	47.38kB   	51 minutes ago
+132wdxa22svziqeosope7dpyv               	true 	33.03kB   	54 minutes ago
+meu15y0ucgb55ndjfyzbkrdor*              	true 	104.2MB   	51 minutes ago
+xl4cjy32ms0igoswxn14tr0ia*              	true 	69.63kB   	51 minutes ago
+p184eiu6p0vttilo7bs3tv7no*              	true 	384.6MB   	54 minutes ago
+rz9o3a4tyu74h3z7y89yfiewl               	true 	33.03kB   	2 hours ago
+g2glaekyat0t649l8yn1zla2c*              	true 	4.096kB   	51 minutes ago
+ymgesbxu0phyjkuntj7y6rozs*              	true 	12.29kB   	About an hour ago
+xbwix92aaab0y1thubitg6kmz*              	true 	4.096kB   	53 minutes ago
+xkrxbl92tdzola37xmzmamna1*              	true 	8.192kB   	About an hour ago
+1bd1op1tl7fmnhx3kfnygpudb               	true 	67.46kB   	2 hours ago
+6u2t14hm2t7ifa597bidvs0y0*              	true 	4.096kB   	54 minutes ago
+w9ub1j22ig700s9xe91d9acej*              	true 	20.48kB   	2 hours ago
+kpjedvrm6l2gx9jgmqcizau5n*              	true 	4.096kB   	51 minutes ago
+91tz9rms2nj94cajl11dr1u1t*              	true 	4.096kB   	2 hours ago
+bcajfxfi8eodvrm28gkyx1i5d               	true 	29.28kB   	2 hours ago
+u8wn22jic8axr51g214puq5ua               	true 	33.03kB   	About an hour ago
+nfqjp5v0lx1dmuneq05axby12*              	true 	8.192kB   	53 minutes ago
+vylds572gsxxtijzznf6kzp87*              	true 	1.27GB    	2 hours ago
+n4pw9b6bw862jwf7ek0x40b13               	true 	685.7kB   	About an hour ago
+3r8596ddisr6581flc7xiycxr*              	true 	8.192kB   	51 minutes ago
+mi2tdbuwq7swz2al9i2k3imed*              	true 	20.48kB   	53 minutes ago
+myzkvo5t5bqxh3l9t1c8jrs76               	true 	4.922MB   	About an hour ago
+7hdx17anqt9ieui0j0mrgfiy6*              	true 	1.061MB   	53 minutes ago
+ad6lq7pqsqybt845qe3zqvy3f*              	true 	20.48kB   	2 hours ago
+jwd1avgnxnret6o6i9tve0xuj*              	true 	12.29kB   	About an hour ago
+77fybh3mofjfcvs8cbh4sgoj8*              	true 	20.48kB   	About an hour ago
+7jyiphigdiouosz5hc6xqv4tl               	true 	29.27kB   	2 hours ago
+dnnzourfd5of2on7kwhili40l*              	true 	20.48kB   	54 minutes ago
+vwm70l7aumup8rjhtkdetrkwc               	true 	200.7kB   	2 hours ago
+pwgspgwcyneb6mi0chaglhmpi               	true 	67.46kB   	About an hour ago
+w6kf03w1os14okksvnyg13t2a               	true 	67.46kB   	54 minutes ago
+n1yaxcp6en7k73o7zjd9n414u               	true 	37.2kB    	2 hours ago
+yiao4foy8azijseqos3ibw0dt               	true 	106MB     	2 hours ago
+o0vnchmy3pm54le10suefeanm               	true 	34.12kB   	About an hour ago
+q1k0pmevsugaea1b4rupbe3g8               	true 	37.2kB    	2 hours ago
+8v51fdedn6xq1rg7rp96bsi47               	true 	16.51kB   	About an hour ago
+rc45re0xfz017grfiszlmpgml               	true 	143.4kB   	2 hours ago
+ki7xn1mg3ofxcxtkdx6l9134m               	true 	67.46kB   	About an hour ago
+wvfv6tzob0ipjpbef9pzuqt6c               	true 	16.51kB   	About an hour ago
+jfoxpum9zsyhb6htyxwbrh1qr               	true 	29.28kB   	54 minutes ago
+ph1uj5lmakb4wm0jbmanwgrzx               	true 	29.28kB   	About an hour ago
+5dppsc8t83cjwd0izd6my2hdt               	true 	462.8kB   	2 hours ago
+1tb3macc95tcc7wkuqaqo0fqp               	true 	29.28kB   	About an hour ago
+wsokjdvkgkl686usboyz6vstp               	true 	12.42kB   	About an hour ago
+x01y6rkf44lpi2zoz0dm6ef1b               	true 	24.81kB   	2 hours ago
+edvfjl5avd68b0x0dwrf9mbx6*              	true 	8.192kB   	About an hour ago
+ocm6y90bb29m48phva1ozy6pk*              	true 	20.48kB   	About an hour ago
+m71v06t8ohs4lpwhai1mw527u*              	true 	384.6MB   	About an hour ago
+2ru0tyd14lgf5esai5jay40rh*              	true 	384.6MB   	2 hours ago
+izj830vtccslm20wn5cwltjqk               	true 	12.39kB   	51 minutes ago
+3zg1mj05qym83jim2wnk76r8u               	true 	37.2kB    	About an hour ago
+ylefmuwij7had463z2qh8679k               	true 	37.2kB    	54 minutes ago
+mx7sipwq6cxjvigdccr707eca               	true 	16.7kB    	2 hours ago
+rci3sx42spo36mp87evmy8k3i               	true 	24.82kB   	2 hours ago
+shqxjro7emb9spdrsu2tezibb               	true 	37.2kB    	About an hour ago
+aeafi6u0ep30w00cpeeykdj3p*              	true 	4.096kB   	About an hour ago
+lt702kuz2r0hah41b7fo0s6f4               	true 	67.46kB   	53 minutes ago
+3jnmamr9imqrn81302181xf1j               	true 	6.367MB   	About an hour ago
+bel2z7q63tpsr8ibon5o8zirb               	true 	24.81kB   	2 hours ago
+mgm6ospowoz3t3o40hw3fcm2s               	true 	28.67kB   	2 hours ago
+8l1h9zph6hgjljst40zm4007c               	true 	24.81kB   	54 minutes ago
+t7a2wg67pajxj5maba4xv2knm               	true 	24.81kB   	About an hour ago
+ebk21l0t2pk0ustsord8t56k9               	true 	24.81kB   	About an hour ago
+66j8x45xqwxyosqtx7y3av87x               	true 	89.15kB   	2 hours ago
+lzeqhuhtpsb3tpt83pgm8gwf2               	true 	24.82kB   	2 hours ago
+u6c242adbn42g36vbpop5j43h               	true 	22.72MB   	About an hour ago
+ozfdwoaeuiiz45of13p7um6pn               	true 	12.64kB   	2 hours ago
+03mwa1nr5p5gus900yiarjors               	true 	29.27kB   	53 minutes ago
+plitar6wfhycglty1la07i375               	true 	24.82kB   	About an hour ago
+vwu870wa5tjlf2wybqgby2kee               	true 	24.82kB   	54 minutes ago
+5hp0azxv6j8n77sq124v6sfd6               	true 	24.82kB   	About an hour ago
+m4t2l1233766myey4ff4gfh5k               	true 	8.272kB   	2 hours ago
+k7qq24nc2pv1m3sj4iz4wd9ut               	true 	135.9MB   	About an hour ago
+v1iw9l1bcx3cwt8rec2yxqkiz               	true 	89.14kB   	2 hours ago
+qxe9h1rut1du0it29vg7wuh32               	true 	37.2kB    	53 minutes ago
+t7wusd4fzt41etwl27f76fejv               	true 	102.4kB   	2 hours ago
+j0itt2yzlry193ehe5qay4vm7               	true 	29.29kB   	2 hours ago
+i5nfdxq7gl68objdyk1dxi8oc               	true 	39.53kB   	2 hours ago
+0usxy0hsphtme5530gmiovdwt               	true 	12.45kB   	2 hours ago
+xmjk6rp9h02hkdw5rxa3b49ba               	true 	29.28kB   	2 hours ago
+h2hnwobh24l2xkoygbpsg3ure               	true 	89.14kB   	54 minutes ago
+yw94cfdc2p2hmf5e4x3cxkwgm               	true 	26.53MB   	About an hour ago
+ryk5hswdj146id8e3vbymmwzl               	true 	89.15kB   	About an hour ago
+hy4dacepf6v55l2k17l663ssj               	true 	89.14kB   	About an hour ago
+427tcjgsdhnygrr4n1j8btgpm               	true 	333.5MB   	2 hours ago
+zcpt95x80mut4phep7fsvn4i1               	true 	24.82kB   	53 minutes ago
+9fbz4jg5fb45uhwzp71rnp2ay               	true 	24.82kB   	53 minutes ago
+v53iw7tgg9skoi4kr6wvu32w7               	true 	36.86kB   	2 hours ago
+yjalzlj5p65vggh7376xjtcxp               	true 	29.29kB   	54 minutes ago
+jfea6t0dj1okq7hin7wn410kr               	true 	29.28kB   	About an hour ago
+kcavxu90jd51midzwew31wwo6               	true 	16.51kB   	2 hours ago
+1hnbsxkq2m4l1ni6dpr7xzqtx               	true 	39.52kB   	2 hours ago
+mi9clwqb2tr7155tukaryd0hf               	true 	33.06kB   	2 hours ago
+axqcxnkq3uq366zbh1sgsk75e               	true 	12.92MB   	About an hour ago
+ovuwqtb2cv2dtzfuz9vg32qme               	true 	29.28kB   	About an hour ago
+vp08hprcx8ujhlnkq3sntpfvr               	true 	12.44kB   	2 hours ago
+cokdepujppqmmg3ohajsjpykt               	true 	39.53kB   	About an hour ago
+j3x0qwfi23b017mniybbpbgdu               	true 	39.53kB   	54 minutes ago
+ags1affwt3gjng05vzf9fvu91               	true 	39.52kB   	About an hour ago
+ruuv9l592hjgnikiq19jvklwz               	true 	12.48kB   	2 hours ago
+nz4ci0ai1tgwvtp272tyd55na               	true 	33.06kB   	2 hours ago
+ypud0beg2o8suy7zh2nmfss88               	true 	8.192kB   	2 hours ago
+1frjpqdcrk2jxfdn949ph7410               	true 	89.15kB   	53 minutes ago
+ma192l6n2yga2t7yk3tj23mw7               	true 	33.06kB   	About an hour ago
+qvcnwg39bguhuztlaslbb2o1c               	true 	12.44kB   	2 hours ago
+x7h6x3cfu2n7ui3532rnoeyz8               	true 	4.163kB   	2 hours ago
+rong44cpgpts9xz1q9vnt4o91               	true 	8.34kB    	2 hours ago
+eetsx40wyjxywbqotgo06slgz               	true 	4.128kB   	2 hours ago
+642jaf98avdmbcg2vqt9on1ew               	true 	29.29kB   	53 minutes ago
+od9uqlibbvginxub82cu5gg03               	true 	33.06kB   	About an hour ago
+t3oimnm14vv9rha1b73yv2akw               	true 	33.06kB   	54 minutes ago
+sbt08e66zgu4cupgleh8sof5g               	true 	39.53kB   	53 minutes ago
+ywnv2j3g16wltfkjdo70nqlps               	true 	12.44kB   	54 minutes ago
+ees3sf25c6t1b31dye4xqrghq               	true 	12.44kB   	About an hour ago
+2135kxih94y8xnh29tomqijbm               	true 	94.47MB   	2 hours ago
+ikibfcjf399xgto18x6eujbd0               	true 	8.338kB   	2 hours ago
+r0ko5smy5ebc2yx8t67x0s0zb               	true 	16.51kB   	2 hours ago
+g41o1gwj2onadn9ji6e991srm               	true 	12.44kB   	About an hour ago
+s3hurzadqn7bh7ey0nzidhboe               	true 	191.8kB   	2 hours ago
+mwm2ifejyomuvz8u35kubu3bv               	true 	33.06kB   	53 minutes ago
+iur3tsjb2cyrjtv78p212akys               	true 	349.7MB   	2 hours ago
+ecz3z20ohsaw09mv4hdbodl9z               	true 	94.47MB   	2 hours ago
+y4phrnoguuypkrdt50k04eo33               	true 	2.405MB   	2 hours ago
+luxk929iy95fplz8kkfexmvvu               	true 	46.4MB    	2 hours ago
+yq7c5l6f1ybaorxeh13bfk219               	true 	8.338kB   	About an hour ago
+dqsqr1e0c00nud6i2w6fbm96d               	true 	8.338kB   	54 minutes ago
+kafgthjul6nrpe781banv2x1b               	true 	8.338kB   	About an hour ago
+4xyezj99b3lhcxh8ynq5w3obj               	true 	94.47MB   	54 minutes ago
+w3cwcgrghzyum0bji10jpa9fd               	true 	94.47MB   	About an hour ago
+n4da8ozo3rpmd4vkyfgyirqt7               	true 	76.86MB   	2 hours ago
+e4meoqwlquzv6jlneivyg2ks1               	true 	94.47MB   	About an hour ago
+rupzxat1jqzowb7gx4vp6m47u               	true 	389.4MB   	2 hours ago
+zgrd9h175p6upl2yirwtm9p7b               	true 	46.4MB    	2 hours ago
+s75wg2gdnpe8lyf2qnswpj14a               	true 	12.44kB   	53 minutes ago
+src7v798uf1s7rpk83jb020o1               	true 	2.524MB   	2 hours ago
+zpfbzxc85dgpl5vcw1k678li7               	true 	270.2MB   	2 hours ago
+z5nbu1o762ddfdo9845ukk3o0               	true 	46.4MB    	About an hour ago
+q1odjqwkxkdaqt0pt3rrsxdne               	true 	98.69kB   	2 hours ago
+8iqemmwsoq1hgxqmsn3uq3uy7               	true 	12.76kB   	2 hours ago
+pv7q0jkxiberobqpr8yps2hpq               	true 	76.86MB   	2 hours ago
+myx8vpb5w43i7t6smt2slkibn               	true 	8.338kB   	53 minutes ago
+zdnl2bhyspejumc98dbm4pt0x               	true 	46.4MB    	54 minutes ago
+yg5k9pv5qqbpwu65qyw8j6782               	true 	46.4MB    	About an hour ago
+nftvdidng4jgwqmxwgbjvmhgd               	true 	870kB     	2 hours ago
+p7gdcze92r5dyttnfui44y0cm               	true 	76.86MB   	About an hour ago
+irel7no2jd13g31vzuim5jlfw               	true 	76.86MB   	About an hour ago
+ilrswvgj3xgfcywtspu62fxbk               	true 	90.61MB   	2 hours ago
+mkqug58s0mbqksx3tkgm0l3tm               	true 	94.47MB   	53 minutes ago
+qbiuc4maidzyba99a9kic4yb1               	true 	12.76kB   	2 hours ago
+ia2ggte6fcsq5ho54l7djxouq               	true 	35.16MB   	2 hours ago
+ayfv9trdq1kgg3yj4vuhozstl               	true 	76.86MB   	54 minutes ago
+4qe316eveh63zz3x76r2z3x1w               	true 	183.6MB   	2 hours ago
+mrpbwchaxxbhb49r8nu6t202b               	true 	35.16MB   	2 hours ago
+lsgo9m1gruijvf9pbk7i74j5j               	true 	12.76kB   	About an hour ago
+gg3xf0k1ll6q9syep0qjehvru               	true 	46.4MB    	53 minutes ago
+1czmq72ago8d6r2z1ktu9x5nb               	true 	12.76kB   	54 minutes ago
+zii5wnzz07vus6sqe2mbzs4wb               	true 	12.76kB   	About an hour ago
+bfj93ly5rhs5kmu8wwm73jpza               	true 	32.99kB   	2 hours ago
+f8ax3xfgspzwzdfw8sycodwzc               	true 	35.16MB   	About an hour ago
+dy5nh95fysv6tuc5iunaohdzj               	true 	35.16MB   	54 minutes ago
+ru2m0w4kxa41vjrpuns1ainnp               	true 	35.16MB   	About an hour ago
+g9qdbl8u6txee7yn55dcvixgd               	true 	76.86MB   	53 minutes ago
+hpvaabujk4hx9ts71edm9u3mq               	true 	12.76kB   	53 minutes ago
+q2bkfgp0t8jmtn937xics3c96               	true 	29.3kB    	2 hours ago
+irm2xv1pkqk8ysoq65udp49yf               	true 	33kB      	About an hour ago
+a8evjjbb7vtn4eweytvrkt1b4               	true 	35.16MB   	53 minutes ago
+i72k8ip4vys6c84gc70guwugm               	true 	29.3kB    	About an hour ago
+yks12nb35f29lmr9c38gi564c               	true 	739.2MB   	2 hours ago
+n7iinagir226a7c84ea00nbno               	true 	739.2MB   	About an hour ago
+9rapcwt7enhb06q14xbrip8kj               	true 	687.6MB   	2 hours ago
+jhrjg1rr9e9lnbgomyiagvui2               	true 	33kB      	53 minutes ago
+ttt0d2b1pj4lfpn8k06lqdv5w               	true 	29.3kB    	54 minutes ago
+kd15yegypvf5jco1fy9xqq6hr               	true 	687.6MB   	About an hour ago
+y47dzhjo2n7b32hsss3snrgka               	true 	739.2MB   	54 minutes ago
+g6oy1n4db7qlrctuhq7i7ibrr               	true 	687.6MB   	54 minutes ago
+huk59anc5wqbksamyy3gsaqh3               	true 	12.43kB   	54 minutes ago
+tlbx8a087wkjl4qydwp5kswrk               	true 	8.332kB   	2 hours ago
+k8jiduota3auqo8zf5erygcc7               	true 	88kB      	2 hours ago
+puqzmmnj46rzdm9dritir8q6z               	true 	29.19kB   	2 hours ago
+mobhizl6vkwy253sqp5g6dut4               	true 	30.16kB   	2 hours ago
+xaqb09772khc99uvjd6hvvaym               	true 	124.3MB   	2 hours ago
+l6jx066op0ifmfquva3aj9p9s               	true 	37.92kB   	2 hours ago
+wpbdqvxtnb2pmvlucxt8ici02               	true 	29.74kB   	2 hours ago
+ks6rlplx2kv3nxvbjuog839ad               	true 	92.78MB   	2 hours ago
+6clzg7aag5qmdrc7n40904gu8               	true 	35.19kB   	2 hours ago
+5jeg5mvt9nnhmvy1pe4t3e83i               	true 	37.34kB   	2 hours ago
+21jf79xy0zn7l1hfpwieq67qh               	true 	261.6MB   	2 hours ago
+mgjs5ciltt1pvevma2sy4yfxv               	true 	123.2MB   	2 hours ago
+Total:	12.26GB
+NAME/NODE               DRIVER/ENDPOINT                   STATUS    BUILDKIT   PLATFORMS
+nvke-oci-archive        docker-container                                       
+ \_ nvke-oci-archive0    \_ unix:///var/run/docker.sock   running   v0.35.1    linux/amd64 (+4), linux/386
+default*                docker                                                 
+ \_ default              \_ default                       running   v0.35.1    linux/amd64 (+4)
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+c1979663rmuz8ixmzyycouewi               	true 		43.11MB   	55 minutes ago
+xu2a2tax7ofqt92c9i6w7is7v*              	true 	160.9MB   	55 minutes ago
+0ic17t1xrbk6ejmvx1kkdfekr*              	true 	8.192kB   	55 minutes ago
+fh0samt46aldprfmvi2iv03qt               	true 	4.128kB   	55 minutes ago
+plc7oybnn0wvnujugk0gmiweu*              	true 	4.096kB   	55 minutes ago
+ex1xm2pk9pgojwxzjkbey4rty*              	true 	3.077GB   	2 hours ago
+n4yo8n4snmj0ws9hweqpu7pp1               	true 	14.92MB   	2 hours ago
+k8zfw9uelz0nlpzq8wtexmb9a               	true 	160.9MB   	2 hours ago
+45eod1g42ownucz4k4ac6t9dj               	true 	4.128kB   	2 hours ago
+mqgqcn2buq4a6bbdy72a0n8zw               	true 	120.3MB   	2 hours ago
+ptby83sa22u1cv8hj7zcpjg2u               	true 	16.51kB   	2 hours ago
+tyrnmbengs11kbhabmw3pdbxy               	true 	20.82kB   	2 hours ago
+daqe694w4i8nzxsbp344lrpqj               	true 	192.4kB   	2 hours ago
+wlmnk58xhhgv5vfhzsk0wc3im               	true 	349.7MB   	2 hours ago
+kd1vrlrzgf3p2008bh41l0ton               	true 	389.4MB   	2 hours ago
+auorva2u4enl4tcplwfxhotot               	true 	398.6MB   	2 hours ago
+2hi2tdlctcrpekrx1aed6svd7               	true 	158.9MB   	2 hours ago
+ettaaztrflpvxdxojticcwi23               	true 	270.2MB   	2 hours ago
+ib083jsk9hayg7ewhcp8zd4ws               	true 	12.98kB   	2 hours ago
+h3tyos0wyl1xuh0jne5oxhd6t               	true 	90.63MB   	2 hours ago
+y8q26g94td23ldyzmmx6wxrhz               	true 	183.6MB   	2 hours ago
+idtv4hi80eteaw4f8vzqc9vfs               	true 	428.8MB   	2 hours ago
+3u0i0ye6s4746l0we7mq6uybj               	true 	13.54kB   	2 hours ago
+d3gpcfc0jw4g01588qm7mhl3i               	true 	117.4MB   	2 hours ago
+Total:	5.965GB
+ERROR: no builder "nvke-oci-archive0" found
+Deleted Volumes:
+5583feafde3c3844d50d710003644128b144c7113052b9d8187cbcbc7aa1bd39
+615334ae117851da03a8a23b85aff2ac2443185acca9ef280e276b4ebea5c2a2
+6b445188ca0b66c5d3303ed68537e9da99dadda171462772741299700c9cf7da
+8e0313907369acab9b0bb5298ad37c6e93a8efa5b947765efcc0572875a89515
+6a1b28aa264eefeddf8028a827292d1848b0de47470d124ad5bda55b4c627ac2
+d5864d2045853f8290b000535b723e37968241f5db2eee17b0471dce0c006646
+
+Total reclaimed space: 133.6MB
+--- after
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          18        1         8.208GB   6.325GB (77%)
+Containers      1         1         40.96kB   0B (0%)
+Local Volumes   1         1         19.92MB   0B (0%)
+Build Cache     0         0         0B        0B

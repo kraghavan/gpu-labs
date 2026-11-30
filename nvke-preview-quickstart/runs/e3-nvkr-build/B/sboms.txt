@@ -1,0 +1,3 @@
+nvke-controller-chart/sbom/nvke-controller-chart.cdx.json	1 components
+nvke-controller/sbom/nvke-controller.cdx.json	168 components
+nvkectl/sbom/nvkectl.cdx.json	94 components
