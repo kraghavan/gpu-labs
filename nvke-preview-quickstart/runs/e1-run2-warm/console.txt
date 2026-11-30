@@ -1,0 +1,33 @@
+=== [23:11:00] 01-clone
+    rc=0  2s
+=== [23:11:02] 02-inotify
+    rc=0  0s
+=== [23:11:02] 03-host-up
+    rc=0  0s
+=== [23:11:02] 04-cli-build
+    rc=0  7s
+=== [23:11:09] 05-capnico
+    rc=0  1s
+=== [23:11:10] 06-tilt-config
+    rc=0  0s
+=== [23:11:10] 07-capd-up
+    rc=0  147s
+=== [23:13:37] 08-tilt-ready
+    rc=0  185s
+=== [23:16:42] 09-set-site
+    rc=0  0s
+=== [23:16:42] 10-providers
+    rc=0  0s
+=== [23:16:42] 11-create
+    rc=0  0s
+=== [23:16:42] 12-provisioned
+    rc=0  221s
+=== [23:20:23] 13-kubeconfig
+    rc=0  0s
+=== [23:20:23] 14-nodes-ready
+    rc=0  25s
+provisioned_to_ready_s: 25
+run_start_to_ready_s: 588
+=== [23:20:48] 15-cleanup
+    rc=0  79s
+E1 run e1-run2-warm complete

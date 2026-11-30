@@ -1,0 +1,22 @@
+utc	status	etcdEncrypted	updateInProgress	cp_nodes
+23:58:32	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+23:59:02	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+23:59:32	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:00:02	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:00:32	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:01:02	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:01:32	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:02:02	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:02:32	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:03:02	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:03:33	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:04:03	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:04:33	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:05:03	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:05:33	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:06:03	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:06:33	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:07:03	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:07:33	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+00:08:03	Updating	false	{"type":"etcd_encryption","message":"enabling etcd encryption","startedAt":"2026-11-29T23:57:54.514451788Z"}	my-cluster-cp-85439c86:Ready 
+done

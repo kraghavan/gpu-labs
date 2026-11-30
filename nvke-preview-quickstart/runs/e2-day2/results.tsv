@@ -1,0 +1,17 @@
+test	prediction	expected	observed	auto_verdict
+E2g	P1.5d	reject 'maxSurge: 1'	rc=1: Error: validating patch: json: unknown field "maxSurge"; nvkectl can set desiredNodeCount	PASS
+E2g	P1.5d	reject 'recycleBudget: 1'	rc=1: Error: validating patch: json: unknown field "recycleBudget"; nvkectl can set desiredNodeCount	PASS
+E2g	P1.5d	reject 'kubernetesVersion: 1.36.3'	rc=1: Error: validating patch: json: unknown field "kubernetesVersion"; nvkectl can set desiredNodeCount	PASS
+E2g	control	accept desiredNodeCount	rc=0: Node pool "worker" patched (id: 67ca16c3-3879-4769-a463-a416cb9b7df5)	PASS
+E2b	P1.3b	dup -> 400, nothing created	http=400 msg=A cluster already exists with the name "my-cluster"	PASS
+E2b	P1.3b	e2b-surge -> 400, nothing created	http=400 msg=maxSurge should be max 1 for cluster-level control plane config	PASS
+E2b	P1.3b	e2b-vippod -> 400, nothing created	http=400 msg=controlPlaneVIP "172.31.2.1" overlaps network.podCIDR "172.31.0.0/16"	PASS
+E2b	P1.3b	e2b-vipsvc -> 400, nothing created	http=400 msg=controlPlaneVIP "172.31.2.1" overlaps network.serviceCIDR "172.31.0.0/16"	PASS
+E2b	P1.3b	e2b-smallpod -> 400, nothing created	http=400 msg=network.podCIDR "10.200.0.0/23" provides 2 /24 node blocks, but 5 are required for 4 desired nodes plus 1 surge/headroom; choose a larger pod CIDR	PASS
+E2b	P1.3b	cluster count unchanged	before=1 after=1	PASS
+E2b	P1.3c	unknown release accepted, fails later	mock spec has no 'release' field (infra payload)	NOT_TESTABLE
+E2f	P1.5c	no Ready worker removed after lowering count	workers=2 after 300s	PASS
+E2c	P1.4	PDB pod force-deleted ~100s after evictions start (+/-15s)	http=202 cordon=+4s gone=+103s cordon->gone=99s	PASS
+E2e	P1.5b	label not re-applied after >=10 min	tier=''	PASS
+E2d	P1.5	marked, never drained/deleted within 15 min	marked=+10s cond=yes before=[my-cluster-w-3619 ] after=[my-cluster-w-3619 ] cordoned=[]	PASS
+E2a	P1.3	second PATCH during operation -> 409 naming the operation	first=200 second=409 msg=cluster update rejected: etcd_encryption in progress since 2026-11-29T23:57:54Z (enabling etcd encryption)	PASS

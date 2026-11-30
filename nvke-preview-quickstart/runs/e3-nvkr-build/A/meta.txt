@@ -1,0 +1,9 @@
+nvkr_sha: 30c7e9eff4c6af5924fd401552bb86f1f394ff47
+go_version_file: 1.27.4
+start_utc: 2026-11-30T00:15:39Z
+docker_build_cache: Build Cache 12.26GB
+rc: 0
+seconds: 204
+status: complete
+observed outputs: 3
+build_dir: /home/nvke/e3/A/nvkr/.nvkr/runs/quickstart-20261130-001605-270708

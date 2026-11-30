@@ -1,0 +1,1 @@
+host: Vultr vx1-g-8c-32g Seattle, 256GB block boot. Ubuntu 24.04.5 via do-release-upgrade from 22.04.5 (console showed 24.04 while image was 22.04). inotify raised by quickstart step 2.

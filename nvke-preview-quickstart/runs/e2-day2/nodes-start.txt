@@ -1,0 +1,3 @@
+NAME                     STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION              CONTAINER-RUNTIME
+my-cluster-cp-85439c86   Ready    control-plane   106s   v1.36.4   172.18.0.6    <none>        Debian GNU/Linux 13 (trixie)   6.8.0-151-generic (amd64)   containerd://2.3.4
+my-cluster-w-3619        Ready    <none>          26s    v1.36.4   172.18.0.5    <none>        Debian GNU/Linux 13 (trixie)   6.8.0-151-generic (amd64)   containerd://2.3.4

@@ -1,0 +1,9 @@
+run_id: e1-run2-warm
+nvke_sha: 9b78436703480fc0de09705a0bcb99e8cc4040ce
+started_utc: 2026-11-29T23:10:58Z
+host: vultr 8 cpu 31G
+docker_images_before: 12
+go_modcache_before_mb: 1010
+provisioned_to_ready_s: 25
+run_start_to_ready_s: 588
+docker_images_after: 16
