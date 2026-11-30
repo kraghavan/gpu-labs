@@ -109,12 +109,12 @@ Status codes come from raw `curl` calls to the API; the matching
 | ID | Test | Result | What happened |
 |---|---|---|---|
 | P1.5d | `nvkectl patch nodepool` accepts only `desiredNodeCount` | **Pass** | `maxSurge`, `recycleBudget`, `kubernetesVersion` all rejected with `validating patch: json: unknown field …`; `desiredNodeCount` accepted. The rejection happens in the CLI before any request is sent. |
-| P1.3b | Invalid specs return 400 and create nothing | **Pass** (5/5) | See messages below. Cluster count was 1 before and after. |
+| P1.3b | Invalid specs return 400 and create nothing | **Pass** (5/5) | The prediction lists four cases; the VIP case was tested twice (inside pod CIDR, inside service CIDR), hence five. See messages below. Cluster count was 1 before and after. |
 | P1.3c | Unknown release name accepted, fails later | **Not testable** | The mock-NICo spec passes machine templates through `infra` and has no `release` field. |
 | P1.5c | Lowering `desiredNodeCount` removes only pending nodes | **Pass (half tested)** | Scaled 1→2 (second worker `Ready` in 55 s), then back to 1: still 2 workers 300 s later, so running nodes are not removed. The other half, that *pending* nodes are removed, wasn't tested: mock nodes become `Ready` too fast to catch one pending. |
 | P1.4 | PDB-protected pod force-deleted ~100 s after evictions start (±15 s) | **Pass** | `DELETE /api/nodes/<id>` → 202; node cordoned at +4 s; pod (PDB `minAvailable: 1`, 1 replica) gone at +103 s: **99 s from cordon to delete** (2 s polling, so ±2 s). With the pool back at its desired count, no replacement was created (still 1 worker 120 s later). |
 | P1.5b | Hand-removed node label not re-applied | **Pass** | Removed `tier=compute` from the original worker at 23:32:48; still absent at 23:42:53. |
-| P1.5 | Auto mode marks but never drains or deletes | **Pass** | `recycleBudget: 1` + pool `kubernetesVersion: 1.36.3` (both 200). `markedForRecycling=True` and node condition `nvke.nvidia.com/NeedsRecycle=True` within 10 s; same node, not cordoned, not deleted after 15 min. |
+| P1.5 | Auto mode marks but never drains or deletes | **Pass** | `recycleBudget: 1` + pool `kubernetesVersion: 1.36.3` (both 200). Setting the pool to 1.36.3 was deliberate, to make the running 1.36.4 node outdated; note that the API accepted a pool version *below* the node's, and below the control plane's 1.36.4. `markedForRecycling=True` and node condition `nvke.nvidia.com/NeedsRecycle=True` within 10 s; same node, not cordoned, not deleted after 15 min. |
 | P1.3 | Second PATCH during an operation returns 409 naming it | **Pass** | `enableEtcdEncryption: true` → 200, status `Updating`; immediate `enableCPNodeRecycling: true` → **409** `cluster update rejected: etcd_encryption in progress since 2026-11-29T23:57:54Z (enabling etcd encryption)`. |
 
 Validation messages (P1.3b), verbatim:
@@ -129,9 +129,10 @@ Validation messages (P1.3b), verbatim:
 
 ### Observations
 
-- **The pod-CIDR check reserves one node block of headroom even with
-  `maxSurge: 0`.** The API docs say "a /24 per desired node plus surge";
-  the error message says "plus 1 surge/headroom" for a spec with no surge.
+- **The pod-CIDR check reserves one node block of headroom when no surge
+  is set.** The spec set no `maxSurge` anywhere (defaults only). The API
+  docs say "a /24 per desired node plus surge"; the error says "4 desired
+  nodes plus 1 surge/headroom" (3 workers + 1 control-plane node, plus 1).
 - **The 100 s timer matched within a second.** The script starts the clock
   at cordon (`spec.unschedulable`), which comes just before evictions
   begin, so the true eviction-to-delete time is a little under 99 s.
@@ -207,6 +208,10 @@ the usual fix for this pattern; I haven't tested it here.
 | E2 | P1.3, P1.3b, P1.4, P1.5, P1.5b, P1.5c (half tested), P1.5d | | P1.3c |
 | E3 | P1.6 (narrowly), P1.6b | | |
 | **Total** | **12** | **2** | **1** |
+
+P1.8 passes by its pre-registered rule (raw wall times) but isn't settled
+once the firewall stall is accounted for (see E1). Counting it as
+inconclusive instead gives 11 pass, 2 miss, 1 inconclusive, 1 not testable.
 
 Both misses are in E1 and both are about the environment rather than
 NVKE: the `Provisioned`→`Ready` gap on mock-NICo is ~26 s, not minutes,

@@ -40,7 +40,8 @@ Helm v4.2.4, Tilt v0.37.9, Docker 29.10.1.
 ## Results summary
 
 15 pre-registered predictions: **12 pass, 2 miss, 1 not testable** on the
-mock path. Full detail, including every miss, in [`RESULTS.md`](./RESULTS.md).
+mock path. One pass (P1.8, cold vs warm speed) holds only by its raw-numbers
+rule; it isn't settled once a firewall stall is accounted for. Full detail, including every miss, in [`RESULTS.md`](./RESULTS.md).
 
 **E1, quickstart end to end (3 runs):**
 
