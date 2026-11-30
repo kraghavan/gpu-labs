@@ -35,23 +35,44 @@ storage, Ubuntu 24.04.5 (in-place upgrade: Vultr's image booted 22.04
 while its console said 24.04). Go 1.27.4, kind v0.32.0, kubectl v1.36.0,
 Helm v4.2.4, Tilt v0.37.9, Docker 29.10.1.
 
-## Results summary (in progress)
+## Results summary
 
-E1, quickstart end to end:
+15 pre-registered predictions: **12 pass, 2 miss, 1 not testable** on the
+mock path. Full detail, including every miss, in [`RESULTS.md`](./RESULTS.md).
 
-| | Run 1 (cold) | Run 2 (warm) |
-|---|---|---|
-| `capd-up` | 288 s | 147 s |
-| Tilt, all resources ready | 1,313 s | 185 s |
-| create → `Provisioned` | 226 s | 221 s |
-| `Provisioned` → all nodes `Ready` | 31 s | 25 s |
-| **start → all nodes `Ready`** | **1,886 s** | **588 s** |
+**E1, quickstart end to end (3 runs):**
+
+| | Run 1 (cold) | Run 2 (warm) | Run 3 (warm) |
+|---|---|---|---|
+| `capd-up` | 288 s | 147 s | 138 s |
+| Tilt, all resources ready | 1,313 s | 185 s | 180 s |
+| create → `Provisioned` | 226 s | 221 s | 221 s |
+| `Provisioned` → all nodes `Ready` | 31 s | 25 s | 26 s |
+| **start → all nodes `Ready`** | **1,886 s** | **588 s** | **568 s** |
 
 - **One manual fix, run 1:** Vultr's Ubuntu image ships `ufw` at
   default-deny, which silently dropped kind pods' traffic to mock-NICo on
-  the host (`capnico-credentials` probe timed out). Fixed with
-  `ufw allow in from 172.16.0.0/12`. Not an NVKE bug; the quickstart just
-  doesn't mention host firewalls.
-- NVKE's own provisioning time is flat across runs (226 s vs 221 s); the
+  the host. Fixed with `ufw allow in from 172.16.0.0/12`. Not an NVKE bug;
+  the quickstart just doesn't mention host firewalls.
+- NVKE's own provisioning time is flat across runs (226/221/221 s); the
   cold/warm gap is all image pulls and builds.
-- Docs pin supported Kubernetes at 1.36.3; the quickstart builds 1.36.4.
+- **Misses:** the `Provisioned`→`Ready` gap was ~26 s, not the ≥2 min
+  predicted; the first-run failure was a firewall, not tool versions.
+
+**E2, day-2 API behaviours: every testable prediction passed.** Invalid
+specs return 400 with field-specific messages; a second PATCH during an
+etcd-encryption rollout returns 409 naming the operation; a
+PDB-protected pod was force-deleted 99 s after cordon (docs: 100 s);
+auto mode marks nodes `NeedsRecycle` in 10 s and never drains them;
+`nvkectl patch nodepool` takes only `desiredNodeCount`.
+
+**E3, NVKR local build twice:** `nvkectl` and the source Helm chart are
+byte-identical across clean builds. The controller image digest differs,
+but only because directory and binary mtimes in its final layers aren't
+clamped; the `controller` binary inside is identical. The local build
+is unsigned, as documented.
+
+**Docs mismatches confirmed:** supported Kubernetes is pinned at 1.36.3,
+but the quickstart runs 1.36.4; NVKE's docs say NVKR pins Go 1.27.2, but
+NVKR's `.go-version` says 1.27.4; the old name "Forge" remains in the
+quickstart's CAPNICo secret (`apiName="forge"`).
