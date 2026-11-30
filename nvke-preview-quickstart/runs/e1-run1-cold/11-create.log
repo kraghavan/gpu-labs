@@ -1,3 +1,0 @@
-Cluster "my-cluster" created (id: 701a319b-c4ed-4280-941e-cafeba5043e3)
-Provisioning is async — run 'nvkectl get clusters' to check status.
-Trace ID: 7fb38319c056811a80ed73a5deb460cb

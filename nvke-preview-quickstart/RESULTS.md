@@ -11,7 +11,7 @@ console showing 24.04". More precisely: after a console *Change OS* to 24.04,
 the console reported 24.04 but the VM still booted 22.04 (cloud-init log:
 `26.1-0ubuntu1~22.04.1`). I can't tell whether the reinstall never ran or
 something else happened, so I upgraded in place
-(`runs/phase0-vm-setup/upgrade*.log.gz`).
+(raw upgrade logs kept locally, not committed).
 
 Scope reminder: mock-NICo nodes are Docker containers. Nothing here says
 anything about real hardware, GPUs, NICo, or production behaviour.
@@ -154,7 +154,7 @@ Validation messages (P1.3b), verbatim:
 - **DELETE isn't blocked by an in-progress update.** Unlike PATCH (409),
   `nvkectl delete cluster` during that `Updating` state was accepted, and
   the cluster was gone within one 10-second poll
-  (`runs/e2-day2/teardown.log`).
+  (from the teardown log, kept locally, not committed).
 
 ## E3 — NVKR local build
 

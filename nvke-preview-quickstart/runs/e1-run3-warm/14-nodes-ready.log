@@ -1,8 +1,0 @@
-23:32:07 nodes=1 ready=1
-23:32:12 nodes=1 ready=1
-23:32:17 nodes=2 ready=1
-23:32:22 nodes=2 ready=1
-23:32:28 nodes=2 ready=1
-23:32:33 nodes=2 ready=2
-my-cluster-cp-85439c86   Ready   control-plane   97s   v1.36.4
-my-cluster-w-3619        Ready   <none>          17s   v1.36.4

@@ -1,6 +1,0 @@
-make: Entering directory '/home/nvke/work/nvke/cli'
-CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags "-X 'main.version=9b78436' -X 'main.gitCommit=9b78436' -X 'main.gitTreeState=clean' -X 'main.buildDate=2026-11-26T08:51:46+00:00' -X 'github.com/dsx-ai-factory/nvke/cli/internal/bootstrap/controllerdeploy.capiVersion=v1.13.6' -s -w -buildid= -extldflags -static" -o bin/nvkectl ./cmd/nvkectl
-  nvkectl 9b78436 (commit: 9b78436, built: 2026-11-26T08:51:46+00:00)
-make: Leaving directory '/home/nvke/work/nvke/cli'
-sites: {}
-current-site: ""

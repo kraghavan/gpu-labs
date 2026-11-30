@@ -1,6 +1,0 @@
-1795996674	23:57:54	E2a	start
-1795996674	23:57:54	E2a	first PATCH http=200, second PATCH http=409
-NAME         KUBERNETES VERSION   CNI              STATUS     ID                                     AGE
-my-cluster   1.36.4               ovn-kubernetes   Updating   55403c03-6e7d-4d58-8314-561f01900dc5   29m
-E2a	P1.3	second PATCH during operation -> 409 naming the operation	first=200 second=409 msg=cluster update rejected: etcd_encryption in progress since 2026-11-29T23:57:54Z (enabling etcd encryption)	PASS
-1795996674	23:57:54	E2a	end

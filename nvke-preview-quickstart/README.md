@@ -26,7 +26,8 @@ scripts/
   aux-etcd-rollout-watch.sh   # unplanned: polled the etcd-encryption rollout after E2a
   aux-chain-teardown-e3.sh    # ran teardown then E3 unattended on the VM
 predictions.md          # pre-registered predictions, frozen before any run
-runs/                   # raw per-run logs: stages.tsv, timeline.tsv, fixes.tsv, tilt.log.gz
+runs/                   # per-run stages.tsv, timeline.tsv, fixes.tsv, results, API bodies, hashes
+                        # (raw .log files are kept locally, not committed; .gitignore)
 RESULTS.md              # full results (after E2/E3)
 ```
 
