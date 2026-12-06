@@ -13,6 +13,10 @@ open an issue or a PR.
 
 ## Posts
 
+- [`deterministic-inference/`](./deterministic-inference) —
+  why `temperature=0` doesn't buy reproducibility, traced to batch-dependent
+  kernel reduction order; vLLM's `VLLM_BATCH_INVARIANT=1` measured on
+  `Qwen/Qwen3-1.7B` with a rented Lambda Cloud A10.
 - [`vllm-v030-fast-start-watermark/`](./vllm-v030-fast-start-watermark) —
   vLLM v0.30.0's Fast Start (weight-cache daemon + CUDA IPC restart) and
   text watermarking (Gumbel-max), measured on a Lambda Cloud A100 at two
