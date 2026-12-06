@@ -59,15 +59,15 @@ cell_w, cell_h = 0.86, 0.86
 for row_idx, (_, values) in enumerate(rows):
     for col_idx, ident in enumerate(values):
         color = STATUS_GOOD if ident else STATUS_CRITICAL
-        mark = "✓" if ident else "✗"
+        label = "same" if ident else "diff"
         rect = mpatches.FancyBboxPatch(
             (col_idx - cell_w / 2, row_idx - cell_h / 2), cell_w, cell_h,
             boxstyle="round,pad=0,rounding_size=0.08",
             linewidth=0, facecolor=color,
         )
         ax_stab.add_patch(rect)
-        ax_stab.text(col_idx, row_idx, mark, ha="center", va="center",
-                     color="#ffffff", fontsize=15, fontweight="bold")
+        ax_stab.text(col_idx, row_idx, label, ha="center", va="center",
+                     color="#ffffff", fontsize=12, fontweight="bold")
 
 legend_handles = [
     mpatches.Patch(facecolor=STATUS_GOOD, label="identical"),
