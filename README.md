@@ -32,3 +32,9 @@ open an issue or a PR.
   mock-NICo quickstart on a Vultr CPU VM: timed cold/warm bring-up,
   day-2 API behaviours against pre-registered predictions. No GPUs and
   no real NICo hardware by design — the mock's nodes are containers.
+- [`judge-verdict-survival/`](./judge-verdict-survival) —
+  Part 2 of the determinism series: extends the batch-invariance mechanism
+  to a second engine (SGLang) and asks whether the resulting token-level
+  drift ever flips a pairwise LLM-judge verdict. Measured on `Qwen/Qwen3-8B`
+  (generation) and `Qwen/Qwen3-14B` (judge) on a rented Lambda Cloud H100,
+  with an independent second-trial reproducibility check (0/96 mismatches).
