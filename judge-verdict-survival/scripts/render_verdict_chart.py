@@ -3,18 +3,23 @@ Renders the judge-verdict breakdown chart for "Deterministic Inference,
 Part 2" from the ACTUAL verdicts.json counts (see analyze_stability.py and
 the verdict-counting snippet in the post's drafting notes). No invented or
 estimated values.
+
+Excludes the anchor-vs-itself sanity-check comparison (one per prompt,
+vLLM/default/batch=1 judged against its own text) from the 24 raw pairs per
+prompt, since that comparison is guaranteed to be a tie and isn't a test of
+anything -- 23 real comparisons per prompt, 92 total across 4 prompts.
 """
 import os
 import matplotlib.pyplot as plt
 
-# --- measured data (from logs/verdicts.json, counted exactly) ---
+# --- measured data (from logs/verdicts.json, counted exactly, self-comparison excluded) ---
 DATA = {
-    "cap-tradeoff": {"tie": 22, "anchor": 0, "excluded": 2},
-    "first-talk-advice": {"tie": 13, "anchor": 0, "excluded": 11},
-    "stale-cache": {"tie": 6, "anchor": 6, "excluded": 12},
-    "water-bottle": {"tie": 22, "anchor": 2, "excluded": 0},
+    "cap-tradeoff": {"tie": 21, "anchor": 0, "excluded": 2},
+    "first-talk-advice": {"tie": 12, "anchor": 0, "excluded": 11},
+    "stale-cache": {"tie": 5, "anchor": 6, "excluded": 12},
+    "water-bottle": {"tie": 21, "anchor": 2, "excluded": 0},
 }
-TOTAL_PER_PROMPT = 24
+TOTAL_PER_PROMPT = 23
 
 # --- validated dark palette (dataviz skill, mode=dark, surface #191919) ---
 SURFACE = "#191919"
@@ -44,7 +49,7 @@ excluded_vals = [DATA[p]["excluded"] for p in prompts]
 
 fig, ax = plt.subplots(figsize=(8.5, 5))
 fig.suptitle(
-    "Judge verdict breakdown: anchor vs. cell, 24 comparisons per prompt (measured)",
+    "Judge verdict breakdown: anchor vs. cell, 23 real comparisons per prompt (measured)",
     color=INK_PRIMARY, fontsize=12, y=1.02,
 )
 
@@ -71,7 +76,7 @@ for label, vals, color in segments:
 ax.set_yticks(list(y_pos))
 ax.set_yticklabels(prompts)
 ax.set_xlim(0, TOTAL_PER_PROMPT)
-ax.set_xlabel("comparisons (of 24)")
+ax.set_xlabel("comparisons (of 23)")
 ax.invert_yaxis()
 for spine in ["top", "right", "left"]:
     ax.spines[spine].set_visible(False)

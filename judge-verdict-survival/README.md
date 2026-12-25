@@ -67,11 +67,15 @@ convention -- scripts get published here, raw run logs don't.
   divergence is a deterministic function of the configuration, not
   run-to-run noise.
 - **Judge position bias was a bigger confound than batch-size
-  nondeterminism:** 25 of 96 judge calls flipped winner purely because the
+  nondeterminism:** of the 96 judge pairs, 4 are the anchor compared
+  against its own unmodified text (one per prompt, a sanity check, not a
+  real test -- all 4 came back tie/tie as expected). Of the 92 real
+  anchor-vs-cell comparisons, 25 (27%) flipped winner purely because the
   two responses swapped slots (A vs. B) -- not because of anything about
-  the responses themselves. Filtering those out, the judge's remaining
-  verdicts genuinely tracked real token-level divergence for 2 of 4
-  prompts, and stayed "tie" even across divergent text for the other 2.
+  the responses themselves. Filtering those out, the judge's remaining 67
+  position-consistent verdicts genuinely tracked real token-level
+  divergence for 2 of 4 prompts, and stayed "tie" even across divergent
+  text for the other 2.
 - Scripts in `scripts/`: `generate_candidates.py` (the sweep),
   `judge.py` (the pairwise judge pass, both slot orders), and
   `analyze_stability.py` (the token-level stability table, same

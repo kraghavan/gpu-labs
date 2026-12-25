@@ -9,6 +9,13 @@ two responses: the anchor (vLLM, default kernels, batch=1) vs. the cell's
 response. The judge itself is never a variable: one model, one engine,
 greedy decoding, batch size 1, same prompt template every time.
 
+One of the 24 cells per prompt is the anchor compared against its own
+unmodified text (vllm/default/batch=1 vs. itself) -- a built-in sanity
+check (should always come back tie/tie in both slot orders), not a real
+test. `is_anchor_cell` on each output row flags it, so downstream analysis
+can exclude it from the 24-per-prompt denominator if it's counting real
+comparisons rather than validating the pipeline.
+
 Each pair is judged TWICE, in both slot orders (anchor=A/cell=B and
 cell=A/anchor=B), because judge position bias (preferring whichever
 response landed in slot A) is itself one of the documented failure modes
