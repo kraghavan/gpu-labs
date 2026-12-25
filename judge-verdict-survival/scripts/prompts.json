@@ -1,0 +1,18 @@
+[
+  {
+    "id": "water-bottle",
+    "prompt": "Write a two-sentence product description for a reusable water bottle that highlights its main benefit."
+  },
+  {
+    "id": "stale-cache",
+    "prompt": "Explain in 2-3 sentences why a cache might return stale data, in a way a junior engineer would understand."
+  },
+  {
+    "id": "first-talk-advice",
+    "prompt": "Give one piece of actionable advice for someone giving their first conference talk."
+  },
+  {
+    "id": "cap-tradeoff",
+    "prompt": "Summarize the tradeoff between consistency and availability in distributed systems in one paragraph."
+  }
+]
